@@ -1,0 +1,30 @@
+{
+  "report1.png": {
+    "report_date": null,
+    "egfr": {"value": 52, "unit": "mL/min/1.73 m²"},
+    "potassium": {"value": 4.6, "unit": "mmol/L"},
+    "phosphorus": {"value": 1.2, "unit": "mmol/L"},
+    "sodium": {"value": 139, "unit": "mmol/L"}
+  },
+  "report2.png": {
+    "report_date": "2026-07-08",
+    "egfr": {"value": 24, "unit": "mL/min/1.73 m²"},
+    "potassium": {"value": 6.2, "unit": "mmol/L"},
+    "phosphorus": {"value": 5.1, "unit": "mg/dL"},
+    "sodium": {"value": 136, "unit": "mmol/L"}
+  },
+  "report3.png": {
+    "report_date": null,
+  "egfr": {"value": 38, "unit": "mL/min/1.73 m²"},
+  "potassium": {"value": 5.4, "unit": "mmol/L"},
+  "phosphorus": {"value": 1.6, "unit": "mmol/L"},
+  "sodium": {"value": 141, "unit": "mmol/L"}
+  },
+  "report4.png": {
+    "report_date": "2026-07-20",
+    "egfr": {"value": 40, "unit": "mL/min/1.73 m²"},
+    "potassium": {"value": 5.4, "unit": "mmol/L"},
+    "phosphorus": {"value": null, "unit": null},
+    "sodium": {"value": 141, "unit": "mmol/L"}
+  }
+}
