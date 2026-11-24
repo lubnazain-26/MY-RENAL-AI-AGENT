@@ -80,47 +80,53 @@ def norm_unit(u):
 
 
 FIELDS = ["egfr", "potassium", "phosphorus", "sodium"]
-base = Path(__file__).parent / "samples"
-answers = json.loads((base / "answer_key.json").read_text(encoding="utf-8"))
 
-cache_path = base / "parsed_cache.json"
-cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+def run_scoring():
+    base = Path(__file__).parent / "samples"
+    answers = json.loads((base / "answer_key.json").read_text(encoding="utf-8"))
+    
+    cache_path = base / "parsed_cache.json"
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
-correct, total = 0, 0
-for name in sorted(answers):
-    print("=====", name)
-    image_file = base / name
-    if not image_file.exists():
-        print("   SKIPPED: file not found in samples")
-        continue
+    correct, total = 0, 0
+    for name in sorted(answers):
+        print("=====", name)
+        image_file = base / name
+        if not image_file.exists():
+            print("   SKIPPED: file not found in samples")
+            continue
+        
+        if name in cache and not REFRESH:
+            result = cache[name]
+            print("   (using saved result, no API call)")
+        else:
+            result = parse_report(image_file)
+            if result is not None:
+                cache[name] = result
+                cache_path.write_text(json.dumps(cache, indent=2), encoding="utf-8")
 
-    if name in cache and not REFRESH:
-        result = cache[name]
-        print("   (using saved result, no API call)")
-    else:
-        result = parse_report(image_file)
-        if result is not None:
-            cache[name] = result
-            cache_path.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+        if result is None:
+            print("   FAILED to parse")
+            total += 5
+            continue
+        print(json.dumps(result, indent=2, ensure_ascii=False))
 
-    if result is None:
-        print("   FAILED to parse")
-        total += 5
-        continue
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-
-    truth = answers[name]
-    total += 1
-    ok = result.get("report_date") == truth["report_date"]
-    print("   date:", "OK" if ok else f"WRONG (got {result.get('report_date')}, expected {truth['report_date']})")
-    correct += ok
-
-    for f in FIELDS:
+        truth = answers[name]
         total += 1
-        got = result.get(f) or {}
-        want = truth[f]
-        ok = got.get("value") == want["value"] and norm_unit(got.get("unit")) == norm_unit(want["unit"])
-        print(f"   {f}:", "OK" if ok else f"WRONG (got {got}, expected {want})")
+        ok = result.get("report_date") == truth["report_date"]
+        print("   date:", "OK" if ok else f"WRONG (got {result.get('report_date')}, expected {truth['report_date']})")
         correct += ok
+        
+        for f in FIELDS:
+            total += 1
+            got = result.get(f) or {}
+            want = truth[f]
+            ok = got.get("value") == want["value"] and norm_unit(got.get("unit")) == norm_unit(want["unit"])
+            print(f"   {f}:", "OK" if ok else f"WRONG (got {got}, expected {want})")
+            correct += ok
+        
+    print(f"\nScore: {correct}/{total} fields correct")
 
-print(f"\nScore: {correct}/{total} fields correct")
+if __name__ == "__main__":
+    run_scoring()
+        
