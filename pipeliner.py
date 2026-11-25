@@ -32,7 +32,7 @@ if __name__=="__main__":
             print("  FAILED to parse")
             continue
         for field, info in result["fields"].items():
-            print(f"   {field}: {info['status']}  {info['value']} {info['unit'] or ''}")
+            print(f"   {field}: {info['status']}  {info.get('qualifier') or ''}{info['value']} {info['unit'] or ''}")
         print("   date:", result["report_date"])
         print("   all_ok:", result["all_ok"])
         for msg in result["messages"]:

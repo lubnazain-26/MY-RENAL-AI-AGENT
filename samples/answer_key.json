@@ -26,5 +26,19 @@
     "potassium": {"value": 5.4, "unit": "mmol/L"},
     "phosphorus": {"value": null, "unit": null},
     "sodium": {"value": 141, "unit": "mmol/L"}
+  },
+  "report5.png": {
+  "report_date": "2026-10-03",
+  "egfr": {"value": 31, "unit": "mL/min/1.73 m²"},
+  "potassium": {"value": 5.1, "unit": "mEq/L"},
+  "phosphorus": {"value": 1.5, "unit": "mmol/L"},
+  "sodium": {"value": 138, "unit": "mEq/L"}
+  },
+    "report6.png": {
+    "report_date": "2026-11-10",
+    "egfr": {"value": 90, "unit": "mL/min/1.73 m²", "qualifier": ">"},
+    "potassium": {"value": 4.2, "unit": "mmol/L"},
+    "phosphorus": {"value": 3.4, "unit": "mg/dL"},
+    "sodium": {"value": 140, "unit": "mmol/L"}
   }
 }

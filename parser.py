@@ -24,6 +24,7 @@ REFRESH = False  # set True for one run to ignore saved results
 class Measurement(BaseModel):
     value: Optional[float] = None
     unit: Optional[str] = None
+    qualifier: Optional[str] = None
 
 
 class LabReport(BaseModel):
@@ -45,6 +46,9 @@ Rules:
 - If a field is not on the page, or has no numeric result (for example
   "nill", "N/A" or blank), return null for its value and unit.
   Never guess or calculate.
+- If the printed result has a comparison sign (for example ">90" or "<1.5"),
+  put the number in value and the sign (">" or "<") in qualifier.
+  Otherwise qualifier must be null.
 - Do not extract any other tests.
 - Do not extract patient names or ID numbers."""
 
@@ -121,7 +125,9 @@ def run_scoring():
             total += 1
             got = result.get(f) or {}
             want = truth[f]
-            ok = got.get("value") == want["value"] and norm_unit(got.get("unit")) == norm_unit(want["unit"])
+            ok = (got.get("value") == want["value"]
+                  and norm_unit(got.get("unit")) == norm_unit(want["unit"])
+                  and (got.get("qualifier") or None) == want.get("qualifier"))
             print(f"   {f}:", "OK" if ok else f"WRONG (got {got}, expected {want})")
             correct += ok
         

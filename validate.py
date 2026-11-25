@@ -40,6 +40,7 @@ def normalize_unit(unit):
 def validate_field(name, measurement):
     m = measurement or {}
     value, unit = m.get("value"), m.get("unit")
+    qualifier = m.get("qualifier")
 
     # 1. No value on the report: UNKNOWN, never normal or safe.
     if value is None:
@@ -84,6 +85,12 @@ def validate_field(name, measurement):
             "messages": [f"{name}: {value} {unit} looks unlikely ({std_value} "
                          f"{STANDARD_UNIT[name]}). Please check it against your report."],
         }
+    if qualifier:
+        return {
+            "status": "limit", "value": std_value, "unit": STANDARD_UNIT[name],
+            "qualifier": qualifier,
+            "messages": [f"{name}: reported as '{qualifier}{value} {unit}', a limit and not an exact value. Please confirm."],
+        }
 
     return {"status": "ok", "value": std_value, "unit": STANDARD_UNIT[name], "messages": []}
 
@@ -115,7 +122,8 @@ def run_tests():
     assert validate_field("phosphorus", {"value": 1.2, "unit": "mEq/L"})["status"] == "needs_confirm"
     assert validate_field("egfr", {"value": 24, "unit": "mL/min/1.73 m²"})["status"] == "ok"
     assert validate_field("sodium", {"value": 136, "unit": "mmol/L"})["status"] == "ok"
-    print("All 9 tests passed.\n")
+    assert validate_field("egfr", {"value": 90, "unit": "mL/min/1.73 m²", "qualifier": ">"})["status"] == "limit"
+    print("All 10 tests passed.\n")
 
 
 if __name__ == "__main__":
@@ -128,7 +136,7 @@ if __name__ == "__main__":
             print("=====", name)
             result = validate_report(parsed)
             for field, info in result["fields"].items():
-                print(f"   {field}: {info['status']}  {info['value']} {info['unit'] or ''}")
+                print(f"   {field}: {info['status']}  {info.get('qualifier') or ''}{info['value']} {info['unit'] or ''}")
             print("   date:", result["report_date"])
             print("   all_ok:", result["all_ok"])
             for msg in result["messages"]:
