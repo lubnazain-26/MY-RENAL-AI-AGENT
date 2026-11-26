@@ -1,0 +1,50 @@
+{
+  "_status": "PROPOSED. Not reviewed by a clinician. All numbers are to be verified.",
+  "_scope": "Version 1: adults with non-dialysis CKD stages 3 to 5. Not for dialysis, transplant or children.",
+  "_last_checked": "2026-11-26",
+  "egfr_categories": [
+    {"category":"G1","min": 90},
+    {"category":"G2","min": 60},
+    {"category":"G3a","min": 45},
+    {"category":"G3b","min": 30},
+    {"category":"G4","min": 15},
+    {"category":"G5","min": null}
+  ],
+  "version_1_egfr_categories": ["G3a", "G3b", "G4", "G5"],
+  "egfr_source": "KDIGO staging. RCPA groups G3a and G3b together. To verify.",
+
+  "potassium_mmol_L":{
+    "critical_low":2.5,
+    "normal_min":3.5,
+    "normal_max":5.0,
+    "caution_max":6.0,
+    "source": "NKF (caution 5.1 to 6.0, danger above 6.0), Mayo Clinic (above 6.0). Lab panic values vary. To verify with a clinician."
+ },
+ "phosphorus_mmol_L": {
+    "min": 0.81,
+    "max": 1.45,
+    "source": "NKF 2.5 to 4.5 mg/dL. The mmol/L range is calculated. To verify."
+  },
+  "sodium_serum_mmol_L": {
+    "min": 135,
+    "max": 145,
+    "source": "Typical adult range. Lab ranges vary. To verify."
+  },
+
+  "messages": {
+    "_note": "Draft wording. A clinician must review all patient-facing messages. Replace 'your local emergency number' with the verified UAE number.",
+    "critical_potassium": "Your potassium result is in the critical range used by this app. Please contact your doctor today. If you have chest pain, palpitations, shortness of breath or muscle weakness, call your local emergency number now. This app will not give food advice for this result.",
+    "caution_potassium": "Your potassium is above the usual range. Please tell your care team about this result soon.",
+    "low_potassium": "Your potassium is below the usual range. Please tell your care team about this result.",
+    "potassium_unconfirmed": "Your potassium value is missing or needs checking. Please confirm it against your report before getting food guidance.",
+    "out_of_scope": "This version is designed for people with CKD stages 3 to 5 who are not on dialysis. Your eGFR category is outside that group, so please ask your care team how to use this guidance."
+  },
+
+  "dietary_reference": {
+    "_note": "Display only. The app does not compute these. Sources: KDOQI 2020 statements 3.0.1, 3.0.2, 6.5.1; KDIGO 2024 recommendations 3.3.1.1, 3.3.2.1.",
+    "sodium": "Guideline targets differ: KDOQI 2020 suggests below 2,300 mg per day and KDIGO 2024 suggests below 2,000 mg per day. Your care team decides which applies to you.",
+    "protein": "Guideline ranges depend on your situation and need close clinical supervision. KDOQI 2020 gives 0.55 to 0.60 g/kg/day without diabetes and 0.6 to 0.8 with diabetes, and KDIGO 2024 suggests about 0.8 g/kg/day. Your dietitian sets your target.",
+    "potassium": "The guidelines do not set a fixed milligram limit. Your dietitian sets a target based on your blood results and medicines.",
+    "phosphorus": "The guidelines do not set a fixed milligram limit. The source of phosphorus matters, including additives in processed foods. Your dietitian sets your target."
+  }
+}
