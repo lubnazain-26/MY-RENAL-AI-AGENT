@@ -102,33 +102,63 @@ def evaluate_field(name, info, cfg):
     return result
 
 
-def evaluate(validated, cfg=None):
+def resolve_profile(profile, cfg):
+    """Unknown profile names are treated as 'not_sure', never as supported."""
+    profiles = cfg["profiles"]
+    key = profile if profile in profiles else "not_sure"
+    return key, profiles[key]
+
+
+def evaluate(validated, cfg=None, profile="non_dialysis"):
     cfg = cfg or load_config()
-    fields = {n: evaluate_field(n, info, cfg) for n, info in validated["fields"].items()}
     messages = cfg["messages"]
+    profile_key, prof = resolve_profile(profile, cfg)
+
+    fields = {n: evaluate_field(n, info, cfg) for n, info in validated["fields"].items()}
+    potassium_tier_now = fields["potassium"]["tier"]
+    critical = potassium_tier_now in ("critical", "critical_low")
+
     alerts = []
+    nutrients_to_limit = []
+    show_avoid_list = False
 
-    tier = fields["potassium"]["tier"]
-    if tier in ("critical", "critical_low"):
-        guidance = "blocked_critical"
+    # The urgent potassium alert is shown for EVERY profile.
+    if critical:
         alerts.append(messages["critical_potassium"])
-    elif tier in ("unknown", "confirm"):
-        guidance = "needs_confirmation"
-        alerts.append(messages["potassium_unconfirmed"])
-    else:
-        guidance = "allowed"
-        if tier == "caution":
-            alerts.append(messages["caution_potassium"])
-        elif tier == "low":
-            alerts.append(messages["low_potassium"])
 
-    if fields["egfr"].get("out_of_scope"):
-        alerts.append(messages["out_of_scope"])
+    if not prof["supported"]:
+        guidance = "blocked_out_of_scope"
+        alerts.append(messages[prof["message_key"]])
+    else:
+        if critical:
+            guidance = "blocked_critical"
+            if cfg.get("critical_potassium_show_avoid_list", False):
+                show_avoid_list = True
+                nutrients_to_limit.append("potassium")
+                alerts.append(messages["critical_potassium_avoid_note"])
+        elif potassium_tier_now in ("unknown", "confirm"):
+            guidance = "needs_confirmation"
+            alerts.append(messages["potassium_unconfirmed"])
+        else:
+            guidance = "allowed"
+            if potassium_tier_now == "caution":
+                alerts.append(messages["caution_potassium"])
+                nutrients_to_limit.append("potassium")
+            elif potassium_tier_now == "low":
+                alerts.append(messages["low_potassium"])
+            if fields["phosphorus"]["tier"] == "above_range":
+                nutrients_to_limit.append("phosphorus")
+
+        if fields["egfr"].get("out_of_scope"):
+            alerts.append(messages["out_of_scope"])
 
     return {
+        "profile": profile_key,
         "report_date": validated.get("report_date"),
         "fields": fields,
         "food_guidance": guidance,
+        "nutrients_to_limit": nutrients_to_limit,
+        "show_avoid_list": show_avoid_list,
         "alerts": alerts,
         "requires_confirmation": any(f["needs_confirmation"] for f in fields.values()),
         "validation_messages": validated.get("messages", []),
@@ -151,5 +181,12 @@ if __name__ == "__main__":
             extra = "  (confirm)" if f["needs_confirmation"] else ""
             print(f"   {fname}: {f['tier']}  {f['value']} {f['unit'] or ''}{extra}")
         print("   food guidance:", result["food_guidance"])
+        print("   nutrients to limit:", result["nutrients_to_limit"])
         for a in result["alerts"]:
             print("   !", a)
+
+    print("\n===== report2.png (potassium 6.2) under each profile")
+    validated = validate_report(cache["report2.png"])
+    for p in ["non_dialysis", "dialysis", "transplant", "not_sure"]:
+        r = evaluate(validated, cfg, profile=p)
+        print(f"   {p}: {r['food_guidance']}, urgent alert shown: {cfg['messages']['critical_potassium'] in r['alerts']}")

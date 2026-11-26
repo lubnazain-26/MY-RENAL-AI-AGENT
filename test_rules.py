@@ -1,3 +1,5 @@
+import copy
+
 from validate import validate_report
 from rules import evaluate, load_config
 
@@ -14,7 +16,8 @@ def m(pair, qualifier=None):
 
 
 def run(k=(4.6, "mmol/L"), p=(1.2, "mmol/L"), na=(139, "mmol/L"),
-        egfr=(40, "mL/min/1.73 m²"), egfr_q=None, date="2026-11-10"):
+        egfr=(40, "mL/min/1.73 m²"), egfr_q=None, date="2026-11-10",
+        profile="non_dialysis", cfg=CFG):
     parsed = {
         "report_date": date,
         "egfr": m(egfr, egfr_q),
@@ -22,7 +25,7 @@ def run(k=(4.6, "mmol/L"), p=(1.2, "mmol/L"), na=(139, "mmol/L"),
         "phosphorus": m(p),
         "sodium": m(na),
     }
-    return evaluate(validate_report(parsed), CFG)
+    return evaluate(validate_report(parsed), cfg, profile)
 
 
 def test_critical_potassium_blocks_food_advice():
@@ -100,9 +103,73 @@ def test_egfr_stage_4_is_in_scope():
     assert f["tier"] == "G4"
     assert not f.get("out_of_scope")
 
+
 def test_egfr_category_boundaries():
     cases = [(90, "G1"), (89, "G2"), (60, "G2"), (59, "G3a"), (45, "G3a"),
              (44, "G3b"), (30, "G3b"), (29, "G4"), (15, "G4"), (14, "G5")]
     for value, expected in cases:
         f = run(egfr=(value, "mL/min/1.73 m²"))["fields"]["egfr"]
         assert f["tier"] == expected, (value, f["tier"])
+
+
+# ---------- profile and avoid-list tests ----------
+def test_dialysis_profile_gives_no_food_guidance():
+    r = run(profile="dialysis")
+    assert r["profile"] == "dialysis"
+    assert r["food_guidance"] == "blocked_out_of_scope"
+    assert CFG["messages"]["profile_dialysis"] in r["alerts"]
+    assert r["nutrients_to_limit"] == []
+
+
+def test_transplant_profile_gives_no_food_guidance():
+    r = run(profile="transplant")
+    assert r["food_guidance"] == "blocked_out_of_scope"
+    assert CFG["messages"]["profile_transplant"] in r["alerts"]
+
+
+def test_not_sure_profile_gives_no_food_guidance():
+    r = run(profile="not_sure")
+    assert r["food_guidance"] == "blocked_out_of_scope"
+    assert CFG["messages"]["profile_not_sure"] in r["alerts"]
+
+
+def test_unrecognised_profile_is_treated_as_not_sure():
+    r = run(profile="banana")
+    assert r["profile"] == "not_sure"
+    assert r["food_guidance"] == "blocked_out_of_scope"
+
+
+def test_critical_potassium_still_escalates_for_unsupported_profile():
+    r = run(k=(6.2, "mmol/L"), profile="transplant")
+    assert r["food_guidance"] == "blocked_out_of_scope"
+    assert CFG["messages"]["critical_potassium"] in r["alerts"]
+    assert r["show_avoid_list"] is False
+
+
+def test_avoid_list_is_off_by_default():
+    r = run(k=(6.2, "mmol/L"))
+    assert r["show_avoid_list"] is False
+    assert r["food_guidance"] == "blocked_critical"
+
+
+def test_avoid_list_setting_applies_only_to_critical_and_supported_profile():
+    cfg2 = copy.deepcopy(CFG)
+    cfg2["critical_potassium_show_avoid_list"] = True
+
+    r = run(k=(6.2, "mmol/L"), cfg=cfg2)
+    assert r["show_avoid_list"] is True
+    assert r["food_guidance"] == "blocked_critical"
+    assert r["nutrients_to_limit"] == ["potassium"]
+    assert cfg2["messages"]["critical_potassium_avoid_note"] in r["alerts"]
+
+    assert run(k=(5.4, "mmol/L"), cfg=cfg2)["show_avoid_list"] is False
+    assert run(k=(6.2, "mmol/L"), cfg=cfg2, profile="dialysis")["show_avoid_list"] is False
+
+
+def test_caution_marks_nutrients_to_limit():
+    r = run(k=(5.4, "mmol/L"), p=(1.6, "mmol/L"))
+    assert r["nutrients_to_limit"] == ["potassium", "phosphorus"]
+
+
+def test_normal_values_have_nothing_to_limit():
+    assert run()["nutrients_to_limit"] == []
