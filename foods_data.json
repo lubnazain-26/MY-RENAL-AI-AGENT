@@ -1,0 +1,1759 @@
+{
+  "banana_raw": {
+    "fdc_id": 173944,
+    "description": "Bananas, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.09,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 12.23,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 22.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 358.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "NLEA serving",
+        "grams": 126.0
+      },
+      {
+        "amount": 1.0,
+        "label": "extra large (9\" or longer)",
+        "grams": 152.0
+      },
+      {
+        "amount": 1.0,
+        "label": "large (8\" to 8-7/8\" long)",
+        "grams": 136.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, sliced",
+        "grams": 150.0
+      },
+      {
+        "amount": 1.0,
+        "label": "small (6\" to 6-7/8\" long)",
+        "grams": 101.0
+      },
+      {
+        "amount": 1.0,
+        "label": "extra small (less than 6\" long)",
+        "grams": 81.0
+      },
+      {
+        "amount": 1.0,
+        "label": "medium (7\" to 7-7/8\" long)",
+        "grams": 118.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, mashed",
+        "grams": 225.0
+      }
+    ]
+  },
+  "potato_raw": {
+    "fdc_id": 170026,
+    "description": "Potatoes, flesh and skin, raw",
+    "data_type": "SR Legacy",
+    "form": "raw, flesh and skin",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.05,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.82,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 57.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 425.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 6.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "Potato small (1-3/4\" to 2-1/2\" dia)",
+        "grams": 170.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup, diced",
+        "grams": 75.0
+      },
+      {
+        "amount": 1.0,
+        "label": "Potato large (3\" to 4-1/4\" dia)",
+        "grams": 369.0
+      },
+      {
+        "amount": 1.0,
+        "label": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+        "grams": 213.0
+      }
+    ]
+  },
+  "potato_boiled": {
+    "fdc_id": 170438,
+    "description": "Potatoes, boiled, cooked in skin, flesh, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled in skin, flesh, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.87,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.91,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 44.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 379.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 4.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 0.5,
+        "label": "cup",
+        "grams": 78.0
+      },
+      {
+        "amount": 1.0,
+        "label": "potato (2-1/2\" dia, sphere)",
+        "grams": 136.0
+      }
+    ]
+  },
+  "spinach_raw": {
+    "fdc_id": 168462,
+    "description": "Spinach, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.86,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.42,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 49.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 558.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 79.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "bunch",
+        "grams": 340.0
+      },
+      {
+        "amount": 1.0,
+        "label": "leaf",
+        "grams": 10.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 30.0
+      },
+      {
+        "amount": 1.0,
+        "label": "package (10 oz)",
+        "grams": 284.0
+      }
+    ]
+  },
+  "spinach_boiled": {
+    "fdc_id": 168463,
+    "description": "Spinach, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.97,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.43,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 56.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 466.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 70.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 180.0
+      }
+    ]
+  },
+  "beets_raw": {
+    "fdc_id": 169145,
+    "description": "Beets, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.61,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 6.76,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 40.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 325.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 78.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "beet (2\" dia)",
+        "grams": 82.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 136.0
+      }
+    ]
+  },
+  "beets_boiled": {
+    "fdc_id": 169146,
+    "description": "Beets, cooked, boiled, drained",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.68,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 7.96,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 38.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 305.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 77.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 2.0,
+        "label": "beets (2\" dia, sphere)",
+        "grams": 100.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup slices",
+        "grams": 85.0
+      }
+    ]
+  },
+  "beet_greens_raw": {
+    "fdc_id": 170375,
+    "description": "Beet greens, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.2,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.5,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 41.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 762.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 226.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 38.0
+      },
+      {
+        "amount": 1.0,
+        "label": "leaf",
+        "grams": 32.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup (1\" pieces)",
+        "grams": 19.0
+      }
+    ]
+  },
+  "beet_greens_boiled": {
+    "fdc_id": 170376,
+    "description": "Beet greens, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.57,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.6,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 41.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 909.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 241.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup (1\" pieces)",
+        "grams": 144.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup (1\" pieces)",
+        "grams": 72.0
+      }
+    ]
+  },
+  "asparagus_raw": {
+    "fdc_id": 168389,
+    "description": "Asparagus, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.2,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.88,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 52.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 202.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 134.0
+      },
+      {
+        "amount": 1.0,
+        "label": "spear, extra large (8-3/4\" to 10\" long)",
+        "grams": 24.0
+      },
+      {
+        "amount": 1.0,
+        "label": "spear, large (7-1/4\" to 8-1/2\")",
+        "grams": 20.0
+      },
+      {
+        "amount": 1.0,
+        "label": "spear tip (2\" long or less)",
+        "grams": 3.5
+      },
+      {
+        "amount": 1.0,
+        "label": "spear, medium (5-1/4\" to 7\" long)",
+        "grams": 16.0
+      },
+      {
+        "amount": 1.0,
+        "label": "spear, small (5\" long or less)",
+        "grams": 12.0
+      }
+    ]
+  },
+  "asparagus_boiled": {
+    "fdc_id": 168390,
+    "description": "Asparagus, cooked, boiled, drained",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.4,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.3,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 54.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 224.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 14.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 4.0,
+        "label": "spears (1/2\" base)",
+        "grams": 60.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup",
+        "grams": 90.0
+      }
+    ]
+  },
+  "chard_raw": {
+    "fdc_id": 169991,
+    "description": "Chard, swiss, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.8,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.1,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 46.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 379.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 213.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "leaf",
+        "grams": 48.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 36.0
+      }
+    ]
+  },
+  "chard_boiled": {
+    "fdc_id": 170401,
+    "description": "Chard, swiss, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.88,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.1,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 33.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 549.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 179.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, chopped",
+        "grams": 175.0
+      }
+    ]
+  },
+  "dates_medjool": {
+    "fdc_id": 168191,
+    "description": "Dates, medjool",
+    "data_type": "SR Legacy",
+    "form": "dried",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.81,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 66.47,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 62.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 696.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "date, pitted",
+        "grams": 24.0
+      }
+    ]
+  },
+  "dates_deglet_noor": {
+    "fdc_id": 171726,
+    "description": "Dates, deglet noor",
+    "data_type": "SR Legacy",
+    "form": "dried",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.45,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 63.35,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 62.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 656.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, chopped",
+        "grams": 147.0
+      },
+      {
+        "amount": 1.0,
+        "label": "date, pitted",
+        "grams": 7.1
+      }
+    ]
+  },
+  "kale_raw": {
+    "fdc_id": 168421,
+    "description": "Kale, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.92,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.99,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 55.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 348.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 53.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 21.0
+      }
+    ]
+  },
+  "kale_boiled": {
+    "fdc_id": 169238,
+    "description": "Kale, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.94,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.21,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 42.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 144.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 16.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 118.0
+      }
+    ]
+  },
+  "rice_white_cooked": {
+    "fdc_id": 168878,
+    "description": "Rice, white, long-grain, regular, enriched, cooked",
+    "data_type": "SR Legacy",
+    "form": "cooked, regular, enriched",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.69,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.05,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 43.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 35.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 158.0
+      }
+    ]
+  },
+  "chicken_breast_roasted": {
+    "fdc_id": 171477,
+    "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "data_type": "SR Legacy",
+    "form": "meat only, roasted",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 31.02,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.0,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 228.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 256.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 74.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, chopped or diced",
+        "grams": 140.0
+      },
+      {
+        "amount": 1.0,
+        "label": "unit (yield from 1 lb ready-to-cook chicken)",
+        "grams": 52.0
+      },
+      {
+        "amount": 0.5,
+        "label": "breast, bone and skin removed",
+        "grams": 86.0
+      }
+    ]
+  },
+  "lentils_boiled": {
+    "fdc_id": 172421,
+    "description": "Lentils, mature seeds, cooked, boiled, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 9.02,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.8,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 180.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 369.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 198.0
+      },
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 12.3
+      }
+    ]
+  },
+  "egg_hard_boiled": {
+    "fdc_id": 173424,
+    "description": "Egg, whole, cooked, hard-boiled",
+    "data_type": "SR Legacy",
+    "form": "hard-boiled",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 12.58,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.12,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 172.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 126.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 124.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 8.5
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, chopped",
+        "grams": 136.0
+      },
+      {
+        "amount": 1.0,
+        "label": "large",
+        "grams": 50.0
+      }
+    ]
+  },
+  "apple_raw": {
+    "fdc_id": 168202,
+    "description": "Apples, raw, golden delicious, with skin",
+    "data_type": "SR Legacy",
+    "form": "raw, golden delicious, with skin",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.28,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 10.04,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 10.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 100.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "large",
+        "grams": 215.0
+      },
+      {
+        "amount": 1.0,
+        "label": "medium",
+        "grams": 169.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, sliced",
+        "grams": 109.0
+      },
+      {
+        "amount": 1.0,
+        "label": "small",
+        "grams": 129.0
+      }
+    ]
+  },
+  "tomato_raw": {
+    "fdc_id": 170457,
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.88,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 2.63,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 24.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 237.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 5.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "medium whole (2-3/5\" dia)",
+        "grams": 123.0
+      },
+      {
+        "amount": 1.0,
+        "label": "slice, medium (1/4\" thick)",
+        "grams": 20.0
+      },
+      {
+        "amount": 1.0,
+        "label": "large whole (3\" dia)",
+        "grams": 182.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cherry",
+        "grams": 17.0
+      },
+      {
+        "amount": 1.0,
+        "label": "Italian tomato",
+        "grams": 62.0
+      },
+      {
+        "amount": 1.0,
+        "label": "slice, thin/small",
+        "grams": 15.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, chopped or sliced",
+        "grams": 180.0
+      },
+      {
+        "amount": 1.0,
+        "label": "small whole (2-2/5\" dia)",
+        "grams": 91.0
+      },
+      {
+        "amount": 1.0,
+        "label": "slice, thick/large (1/2\" thick)",
+        "grams": 27.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup cherry tomatoes",
+        "grams": 149.0
+      },
+      {
+        "amount": 1.0,
+        "label": "wedge (1/4 of medium tomato)",
+        "grams": 31.0
+      },
+      {
+        "amount": 1.0,
+        "label": "NLEA serving",
+        "grams": 148.0
+      },
+      {
+        "amount": 1.0,
+        "label": "plum tomato",
+        "grams": 62.0
+      }
+    ]
+  },
+  "yogurt_plain_whole": {
+    "fdc_id": 171284,
+    "description": "Yogurt, plain, whole milk",
+    "data_type": "SR Legacy",
+    "form": "plain, whole milk",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 3.47,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 4.66,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 95.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 155.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 46.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "container (8 oz)",
+        "grams": 227.0
+      },
+      {
+        "amount": 1.0,
+        "label": "container (6 oz)",
+        "grams": 170.0
+      },
+      {
+        "amount": 0.5,
+        "label": "container (4 oz)",
+        "grams": 113.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup (8 fl oz)",
+        "grams": 245.0
+      }
+    ]
+  },
+  "avocado_raw": {
+    "fdc_id": 171705,
+    "description": "Avocados, raw, all commercial varieties",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.0,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.66,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 52.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 485.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 7.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, pureed",
+        "grams": 230.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, cubes",
+        "grams": 150.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, sliced",
+        "grams": 146.0
+      },
+      {
+        "amount": 1.0,
+        "label": "NLEA Serving",
+        "grams": 50.0
+      },
+      {
+        "amount": 1.0,
+        "label": "avocado, NS as to Florida or California",
+        "grams": 201.0
+      }
+    ]
+  },
+  "orange_raw": {
+    "fdc_id": 169918,
+    "description": "Oranges, raw, Florida",
+    "data_type": "SR Legacy",
+    "form": "raw, Florida",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.7,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 9.14,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 12.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 169.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 0.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "fruit (2-11/16\" dia)",
+        "grams": 151.0
+      },
+      {
+        "amount": 1.0,
+        "label": "fruit (2-5/8\" dia)",
+        "grams": 141.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup sections, without membranes",
+        "grams": 185.0
+      }
+    ]
+  },
+  "sweet_potato_baked": {
+    "fdc_id": 168483,
+    "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+    "data_type": "SR Legacy",
+    "form": "baked in skin, flesh, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.01,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 6.48,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 54.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 475.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 36.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "large",
+        "grams": 180.0
+      },
+      {
+        "amount": 1.0,
+        "label": "small",
+        "grams": 60.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 200.0
+      },
+      {
+        "amount": 1.0,
+        "label": "medium (2\" dia, 5\" long, raw)",
+        "grams": 114.0
+      }
+    ]
+  },
+  "almonds": {
+    "fdc_id": 170567,
+    "description": "Nuts, almonds",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 21.15,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 4.35,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 481.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 733.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "oz (23 whole kernels)",
+        "grams": 28.35
+      },
+      {
+        "amount": 1.0,
+        "label": "almond",
+        "grams": 1.2
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, whole",
+        "grams": 143.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, slivered",
+        "grams": 108.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, ground",
+        "grams": 95.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, sliced",
+        "grams": 92.0
+      }
+    ]
+  },
+  "cabbage_raw": {
+    "fdc_id": 169975,
+    "description": "Cabbage, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.28,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 3.2,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 26.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 170.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 18.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "leaf, large",
+        "grams": 33.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head, medium (about 5-3/4\" dia)",
+        "grams": 908.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, chopped",
+        "grams": 89.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, shredded",
+        "grams": 70.0
+      },
+      {
+        "amount": 1.0,
+        "label": "leaf, medium",
+        "grams": 23.0
+      },
+      {
+        "amount": 1.0,
+        "label": "leaf",
+        "grams": 15.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head, large (about 7\" dia)",
+        "grams": 1248.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head, small (about 4-1/2\" dia)",
+        "grams": 714.0
+      }
+    ]
+  },
+  "cucumber_raw": {
+    "fdc_id": 168409,
+    "description": "Cucumber, with peel, raw",
+    "data_type": "SR Legacy",
+    "form": "raw, with peel",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.65,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.67,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 24.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 147.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cucumber (8-1/4\")",
+        "grams": 301.0
+      },
+      {
+        "amount": 0.5,
+        "label": "cup slices",
+        "grams": 52.0
+      }
+    ]
+  },
+  "cauliflower_raw": {
+    "fdc_id": 169986,
+    "description": "Cauliflower, raw",
+    "data_type": "SR Legacy",
+    "form": "raw",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.92,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.91,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 44.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 299.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 30.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "floweret",
+        "grams": 13.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head medium (5-6\" dia.)",
+        "grams": 588.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head small (4\" dia.)",
+        "grams": 265.0
+      },
+      {
+        "amount": 1.0,
+        "label": "head large (6-7\" dia.)",
+        "grams": 840.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup chopped (1/2\" pieces)",
+        "grams": 107.0
+      }
+    ]
+  },
+  "pita_white": {
+    "fdc_id": 174915,
+    "description": "Bread, pita, white, enriched",
+    "data_type": "SR Legacy",
+    "form": "white, enriched",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 9.1,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.3,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 97.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 120.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 536.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "pita, small  (4\" dia)",
+        "grams": 28.0
+      },
+      {
+        "amount": 1.0,
+        "label": "pita, large (6-1/2\" dia)",
+        "grams": 60.0
+      }
+    ]
+  },
+  "tuna_light_canned_water": {
+    "fdc_id": 171986,
+    "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+    "data_type": "SR Legacy",
+    "form": "canned in water, no salt, drained",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 25.51,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.0,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 163.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 237.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 50.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 3.0,
+        "label": "oz",
+        "grams": 85.0
+      },
+      {
+        "amount": 1.0,
+        "label": "can",
+        "grams": 165.0
+      }
+    ]
+  },
+  "coffee_brewed": {
+    "fdc_id": 171890,
+    "description": "Beverages, coffee, brewed, prepared with tap water",
+    "data_type": "SR Legacy",
+    "form": "brewed with tap water",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.12,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.0,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 3.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 49.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 2.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup (8 fl oz)",
+        "grams": 237.0
+      },
+      {
+        "amount": 1.0,
+        "label": "fl oz",
+        "grams": 29.6
+      },
+      {
+        "amount": 6.0,
+        "label": "fl oz",
+        "grams": 178.0
+      }
+    ]
+  },
+  "milk_whole": {
+    "fdc_id": 171265,
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "data_type": "SR Legacy",
+    "form": "whole, 3.25% milkfat, fluid",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 3.15,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 5.05,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 84.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 132.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 43.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "fl oz",
+        "grams": 30.5
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 244.0
+      },
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 15.0
+      },
+      {
+        "amount": 1.0,
+        "label": "quart",
+        "grams": 976.0
+      }
+    ]
+  },
+  "chickpeas_boiled": {
+    "fdc_id": 173757,
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 8.86,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 4.8,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 168.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 291.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 7.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 164.0
+      }
+    ]
+  },
+  "cheddar_sharp_sliced": {
+    "fdc_id": 170899,
+    "description": "Cheese, cheddar, sharp, sliced",
+    "data_type": "SR Legacy",
+    "form": "sharp, sliced",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 24.25,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.27,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 460.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 76.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 644.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "slice (1 oz)",
+        "grams": 28.0
+      },
+      {
+        "amount": 1.0,
+        "label": "slice (3/4 oz)",
+        "grams": 21.0
+      },
+      {
+        "amount": 1.0,
+        "label": "slice (2/3 oz)",
+        "grams": 19.0
+      }
+    ]
+  }
+}

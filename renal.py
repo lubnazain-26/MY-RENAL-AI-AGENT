@@ -14,10 +14,34 @@ WANTED = {
     307: "Sodium",
 }
 FOODS = [
-    "beets raw",
-    "beets cooked boiled drained",
-    "asparagus chard raw",
-    "asparagus chard cooked boiled drained",
+    # Already planned
+    "dates medjool",
+    "dates deglet noor",
+    "kale raw",
+    "kale cooked boiled drained without salt",
+    "rice white long-grain cooked",
+    "chicken breast meat only roasted",
+    "milk whole",
+    "lentils cooked boiled without salt",
+    "egg whole cooked hard-boiled",
+    "apples raw with skin",
+    "tomatoes red ripe raw",
+    "yogurt plain whole milk",
+    # Likely higher in potassium or phosphorus (compare with the data)
+    "avocados raw",
+    "oranges raw",
+    "orange juice",
+    "sweet potato baked",
+    "chickpeas cooked boiled without salt",
+    "almonds",
+    "cheddar cheese",
+    # Likely lower options and everyday staples
+    "cabbage raw",
+    "cucumber raw with peel",
+    "cauliflower raw",
+    "bread pita white",
+    "fish tuna canned in water",
+    "coffee brewed",
 ]
 
 for name in FOODS:
