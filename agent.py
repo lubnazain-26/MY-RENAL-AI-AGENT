@@ -1,0 +1,191 @@
+import os
+import time
+
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
+from food_tools import lookup_food, load_foods
+from rules import evaluate, load_config, reference_guidance
+
+load_dotenv()
+
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.8-flash"]
+MAX_TOOL_ROUNDS = 3
+RETRY_WAIT = 3
+BUSY_MESSAGE = "The assistant is busy right now. Please try again in a minute."
+
+SYSTEM_PROMPT = """You are an information assistant for adults with non-dialysis chronic kidney disease (stages 3 to 5). You support the patient's care team and never replace it.
+
+Rules:
+1. Use ONLY nutrient numbers returned by the lookup_food tool. Never recall or invent nutrient values.
+2. Never set, suggest or calculate a daily limit for potassium, phosphorus, protein or sodium. Say the dietitian sets personal targets.
+3. Never say a food is safe, healthy, fine or okay to eat. Describe the nutrient amounts, and say whether the patient's results currently flag a nutrient to limit.
+4. Do not label a food high or low in a nutrient unless the tool result says so.
+5. If the tool status is not ok, ask the patient the clarifying question that status implies (which food, which form, which portion). Do not guess.
+6. Pass on the tool notes in plain words: values are estimates, and missing values are unknown, not zero.
+7. Do not discuss medicines, supplements or doses. Tell the patient to ask their care team.
+8. The patient context below comes from a rules engine. Treat it as fact and never change it.
+9. Keep answers short and in plain language."""
+
+LOOKUP_FOOD_DECLARATION = {
+    "name": "lookup_food",
+    "description": (
+        "Looks up potassium, phosphorus, sodium, protein and sugars for one food "
+        "in a curated USDA-based list. If the status is not ok, ask the patient to clarify."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "query": {"type": "string",
+                      "description": "Food name and form, for example 'spinach boiled' or 'banana raw'."},
+            "portion": {"type": "string",
+                        "description": "Portion such as 'medium' or 'cup'. Leave empty if the patient gave grams or no portion."},
+            "count": {"type": "number", "description": "How many of that portion. Default 1."},
+            "grams": {"type": "number", "description": "Weight in grams, only if the patient gave grams."},
+        },
+        "required": ["query"],
+    },
+}
+
+_client = None
+
+
+def get_client():
+    global _client
+    if _client is None:
+        _client = genai.Client(
+            api_key=os.getenv("GEMINI_API_KEY"),
+            http_options=types.HttpOptions(timeout=120000),
+        )
+    return _client
+
+
+def default_generate(model, contents, config):
+    return get_client().models.generate_content(model=model, contents=contents, config=config)
+
+
+def build_context(rules_result):
+    lines = []
+    for name, f in rules_result["fields"].items():
+        value = "unknown" if f["value"] is None else f"{f['value']} {f['unit'] or ''}".strip()
+        lines.append(f"- {name}: {f['tier']} ({value})")
+    limit = rules_result["nutrients_to_limit"]
+    lines.append("Nutrients flagged to limit: " + (", ".join(limit) if limit else "none"))
+    if rules_result["alerts"]:
+        lines.append("Messages already shown to the patient: " + " | ".join(rules_result["alerts"]))
+    ref = reference_guidance()
+    lines.append("Reference text you may quote (do not add numbers of your own):")
+    for k, v in ref.items():
+        lines.append(f"  {k}: {v}")
+    return "\n".join(lines)
+
+
+def build_prompt(question, rules_result):
+    return ("PATIENT CONTEXT (from the rules engine):\n" + build_context(rules_result)
+            + "\n\nPATIENT QUESTION:\n" + str(question))
+
+
+def run_tool(name, args, data):
+    if name != "lookup_food":
+        return {"status": "unknown_tool"}
+    args = dict(args or {})
+    query = str(args.get("query") or "").strip()
+    if not query:
+        return {"status": "invalid_request", "reason": "No food given."}
+    try:
+        grams = float(args["grams"]) if args.get("grams") else None
+        count = float(args["count"]) if args.get("count") else 1
+    except (TypeError, ValueError):
+        return {"status": "invalid_request", "reason": "Grams and count must be numbers."}
+    portion = str(args.get("portion") or "").strip() or None
+    return lookup_food(query, grams=grams, portion_label=portion, count=count, data=data)
+
+
+def call_model(generate, contents, config, trail):
+    for model in MODELS:
+        for attempt in range(2):
+            try:
+                response = generate(model, contents, config)
+                trail["model"] = model
+                return response
+            except Exception as e:
+                print(f"   {model} attempt {attempt + 1} failed: {str(e)[:100]}")
+                time.sleep(RETRY_WAIT)
+    return None
+
+
+def blocked_reply(rules_result):
+    return "\n\n".join(rules_result["alerts"]) or "Food guidance is not available for this result."
+
+
+def answer(question, validated, profile="non_dialysis", cfg=None, data=None, generate=None):
+    cfg = cfg or load_config()
+    data = data if data is not None else load_foods()
+    rules_result = evaluate(validated, cfg, profile)
+    trail = {"profile": rules_result["profile"],
+             "food_guidance": rules_result["food_guidance"],
+             "model": None, "tool_calls": []}
+
+    # Safety first: when guidance is blocked, the model is never called.
+    if rules_result["food_guidance"] != "allowed":
+        return {"status": "blocked", "text": blocked_reply(rules_result),
+                "trail": trail, "rules": rules_result}
+
+    generate = generate or default_generate
+    contents = [types.Content(role="user",
+                              parts=[types.Part(text=build_prompt(question, rules_result))])]
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        tools=[types.Tool(function_declarations=[LOOKUP_FOOD_DECLARATION])],
+        temperature=0,
+    )
+
+    for _ in range(MAX_TOOL_ROUNDS + 1):
+        response = call_model(generate, contents, config, trail)
+        if response is None:
+            return {"status": "unavailable", "text": BUSY_MESSAGE,
+                    "trail": trail, "rules": rules_result}
+
+        parts = response.candidates[0].content.parts or []
+        calls = [p.function_call for p in parts if getattr(p, "function_call", None)]
+        if not calls:
+            text = (response.text or "").strip()
+            if not text:
+                text = "I could not produce an answer. Please rephrase your question."
+            return {"status": "ok", "text": text, "trail": trail, "rules": rules_result}
+
+        contents.append(response.candidates[0].content)
+        result_parts = []
+        for c in calls:
+            result = run_tool(c.name, c.args, data)
+            trail["tool_calls"].append({"name": c.name, "args": dict(c.args or {}),
+                                        "result_status": result.get("status")})
+            result_parts.append(types.Part.from_function_response(
+                name=c.name, response={"result": result}))
+        contents.append(types.Content(role="user", parts=result_parts))
+
+    return {"status": "too_many_tool_rounds", "text": BUSY_MESSAGE,
+            "trail": trail, "rules": rules_result}
+
+
+if __name__ == "__main__":
+    import json
+    from pathlib import Path
+
+    from validate import validate_report
+
+    cache = json.loads((Path(__file__).parent / "samples" / "parsed_cache.json")
+                       .read_text(encoding="utf-8"))
+    demos = [
+        ("report3.png", "Can I eat a medium banana?"),
+        ("report3.png", "What is the difference between a cup of raw spinach and a cup of boiled spinach?"),
+        ("report2.png", "Can I eat a medium banana?"),
+    ]
+    for report, question in demos:
+        print("=====", report, "|", question)
+        result = answer(question, validate_report(cache[report]))
+        print("status:", result["status"])
+        print(result["text"])
+        print("audit trail:", result["trail"])
+        print()

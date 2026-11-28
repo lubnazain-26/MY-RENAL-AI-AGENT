@@ -149,3 +149,82 @@ to ESKD in advanced CKD.
 - Not reviewed by a clinician yet.
 - Statement text was checked in the guideline's summary of statements.
 - Version 1 excludes dialysis, transplant and children.
+
+==== milk, whole, 3.25% milkfat
+ 171265 Milk, whole, 3.25% milkfat, with added vitamin D
+ 172217 Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D
+ 171266 Milk, producer, fluid, 3.7% milkfat
+ 170872 Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D
+ 170873 Milk, lowfat, fluid, 1% milkfat, with added nonfat milk solids, vitamin A and vitamin D
+==== chickpeas garbanzo beans mature seeds cooked boiled without salt
+ 173757 Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+ 173799 Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, with salt
+ 173728 Beans, adzuki, mature seeds, cooked, boiled, without salt
+ 173735 Beans, black, mature seeds, cooked, boiled, without salt
+ 173739 Beans, french, mature seeds, cooked, boiled, without salt
+==== orange juice raw
+ 169103 Orange peel, raw
+ 169918 Oranges, raw, Florida
+ 169919 Oranges, raw, with peel
+ 170502 Tomatoes, orange, raw
+ 171687 Acerola juice, raw
+==== cheese cheddar
+ 169901 Cheese, american cheddar, imitation
+ 170899 Cheese, cheddar, sharp, sliced
+ 171295 Cheese, cheddar, nonfat or fat free
+ 173439 Cheese, low fat, cheddar or colby
+ 173440 Cheese, low-sodium, cheddar or colby
+
+
+
+ banana_raw: K=358.0 P=22.0 Na=1.0 portions=8
+potato_raw: K=425.0 P=57.0 Na=6.0 portions=4
+potato_boiled: K=379.0 P=44.0 Na=4.0 portions=2
+spinach_raw: K=558.0 P=49.0 Na=79.0 portions=4
+spinach_boiled: K=466.0 P=56.0 Na=70.0 portions=1
+beets_raw: K=325.0 P=40.0 Na=78.0 portions=2
+beets_boiled: K=305.0 P=38.0 Na=77.0 portions=2
+beet_greens_raw: K=762.0 P=41.0 Na=226.0 portions=3
+beet_greens_boiled: K=909.0 P=41.0 Na=241.0 portions=2
+asparagus_raw: K=202.0 P=52.0 Na=2.0 portions=6
+asparagus_boiled: K=224.0 P=54.0 Na=14.0 portions=2
+chard_raw: K=379.0 P=46.0 Na=213.0 portions=2
+chard_boiled: K=549.0 P=33.0 Na=179.0 portions=1
+dates_medjool: K=696.0 P=62.0 Na=1.0 portions=1
+dates_deglet_noor: K=656.0 P=62.0 Na=2.0 portions=2
+kale_raw: K=348.0 P=55.0 Na=53.0 portions=1
+kale_boiled: K=144.0 P=42.0 Na=16.0 portions=1
+rice_white_cooked: K=35.0 P=43.0 Na=1.0 portions=1
+chicken_breast_roasted: K=256.0 P=228.0 Na=74.0 portions=3
+lentils_boiled: K=369.0 P=180.0 Na=2.0 portions=2
+egg_hard_boiled: K=126.0 P=172.0 Na=124.0 portions=3
+apple_raw: K=100.0 P=10.0 Na=2.0 portions=4
+tomato_raw: K=237.0 P=24.0 Na=5.0 portions=13
+yogurt_plain_whole: K=155.0 P=95.0 Na=46.0 portions=4
+avocado_raw: K=485.0 P=52.0 Na=7.0 portions=5
+orange_raw: K=169.0 P=12.0 Na=0.0 portions=3
+sweet_potato_baked: K=475.0 P=54.0 Na=36.0 portions=4
+almonds: K=733.0 P=481.0 Na=1.0 portions=6
+cabbage_raw: K=170.0 P=26.0 Na=18.0 portions=8
+cucumber_raw: K=147.0 P=24.0 Na=2.0 portions=2
+cauliflower_raw: K=299.0 P=44.0 Na=30.0 portions=5
+pita_white: K=120.0 P=97.0 Na=536.0 portions=2
+tuna_light_canned_water: K=237.0 P=163.0 Na=50.0 portions=2
+coffee_brewed: K=49.0 P=3.0 Na=2.0 portions=3
+milk_whole: K=132.0 P=84.0 Na=43.0 portions=4
+chickpeas_boiled: K=291.0 P=168.0 Na=7.0 portions=1
+cheddar_sharp_sliced: K=76.0 P=460.0 Na=644.0 portions=3
+
+Saved 37 foods to foods_data.json
+
+Foods with a missing nutrient (these will be treated as UNKNOWN):
+(.venv) PS C:\Users\User\OneDrive\Desktop\python practice> 
+
+
+
+
+
+
+
+
+
