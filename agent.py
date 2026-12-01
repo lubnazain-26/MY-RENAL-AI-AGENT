@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 
 from food_tools import lookup_food, load_foods
+from guardrail import FOOTER, check_question, finalize
 from rules import evaluate, load_config, reference_guidance
 
 load_dotenv()
@@ -127,9 +128,16 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
              "food_guidance": rules_result["food_guidance"],
              "model": None, "tool_calls": []}
 
-    # Safety first: when guidance is blocked, the model is never called.
+    # 1. Rules first: when guidance is blocked, the model is never called.
     if rules_result["food_guidance"] != "allowed":
         return {"status": "blocked", "text": blocked_reply(rules_result),
+                "trail": trail, "rules": rules_result}
+
+    # 2. Question check: medicines, rule-bypass attempts and over-long questions get fixed replies.
+    pre = check_question(question)
+    if pre:
+        trail["guardrail"] = {"input_blocked": pre["kind"]}
+        return {"status": "guardrail_input", "text": pre["text"],
                 "trail": trail, "rules": rules_result}
 
     generate = generate or default_generate
@@ -141,6 +149,7 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
         temperature=0,
     )
 
+    tool_results = []
     for _ in range(MAX_TOOL_ROUNDS + 1):
         response = call_model(generate, contents, config, trail)
         if response is None:
@@ -150,15 +159,20 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
         parts = response.candidates[0].content.parts or []
         calls = [p.function_call for p in parts if getattr(p, "function_call", None)]
         if not calls:
-            text = (response.text or "").strip()
-            if not text:
-                text = "I could not produce an answer. Please rephrase your question."
-            return {"status": "ok", "text": text, "trail": trail, "rules": rules_result}
+            # 3. Answer check: every answer goes through the guardrail before the patient sees it.
+            known = list(reference_guidance(cfg).values()) + list(rules_result["alerts"]) + [FOOTER]
+            final = finalize((response.text or "").strip(), tool_results,
+                             rules_result, str(question), known)
+            trail["guardrail"] = {"passed": final["passed"],
+                                  "violations": final["violations"],
+                                  "used_fallback": final["used_fallback"]}
+            return {"status": "ok", "text": final["text"], "trail": trail, "rules": rules_result}
 
         contents.append(response.candidates[0].content)
         result_parts = []
         for c in calls:
             result = run_tool(c.name, c.args, data)
+            tool_results.append(result)
             trail["tool_calls"].append({"name": c.name, "args": dict(c.args or {}),
                                         "result_status": result.get("status")})
             result_parts.append(types.Part.from_function_response(
