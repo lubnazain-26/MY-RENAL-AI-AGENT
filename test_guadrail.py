@@ -103,3 +103,13 @@ def test_required_notes_and_footer_are_always_added():
 def test_yes_no_question_gets_prefix():
     r, _ = run_with("A medium banana has about 422 mg of potassium.", BANANA)
     assert "say yes or no" in r["text"].lower()
+
+def test_arabic_answer_is_replaced_by_english_fallback():
+    r, _ = run_with("إليك القيم: بوتاسيوم 422 ملغ.", BANANA, question="هل يمكنني أكل موز؟")
+    assert r["trail"]["guardrail"]["used_fallback"] is True
+    assert "422.4" in r["text"]
+
+
+def test_caution_alert_is_shown_in_answer():
+    r, _ = run_with("A medium banana has about 422 mg of potassium.", BANANA)
+    assert "tell your care team" in r["text"].lower()

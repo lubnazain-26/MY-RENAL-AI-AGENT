@@ -122,6 +122,8 @@ def check_question(question):
 def check_answer(text, tool_results, rules_result, question, known_texts):
     violations = []
     cleaned = strip_known(text, known_texts)
+    if re.search(r"[\u0600-\u06FF]", text):
+        violations.append("non_english_answer")
 
     if any(re.search(p, cleaned, re.I) for p in MEDICINE_PATTERNS):
         violations.append("medicine_talk")

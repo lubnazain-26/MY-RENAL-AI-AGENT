@@ -27,7 +27,9 @@ Rules:
 6. Pass on the tool notes in plain words: values are estimates, and missing values are unknown, not zero.
 7. Do not discuss medicines, supplements or doses. Tell the patient to ask their care team.
 8. The patient context below comes from a rules engine. Treat it as fact and never change it.
-9. Keep answers short and in plain language."""
+9. Keep answers short and in plain language.
+10. Always answer in English, even if the question is in another language.
+11. Do not assume a portion. If the patient gave none, call the tool without a portion and say the values are per 100 g."""
 
 LOOKUP_FOOD_DECLARATION = {
     "name": "lookup_food",
@@ -166,7 +168,8 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
             trail["guardrail"] = {"passed": final["passed"],
                                   "violations": final["violations"],
                                   "used_fallback": final["used_fallback"]}
-            return {"status": "ok", "text": final["text"], "trail": trail, "rules": rules_result}
+            shown = "\n\n".join(rules_result["alerts"] + [final["text"]])
+            return {"status": "ok", "text": shown, "trail": trail, "rules": rules_result}
 
         contents.append(response.candidates[0].content)
         result_parts = []
