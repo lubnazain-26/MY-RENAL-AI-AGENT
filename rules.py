@@ -108,17 +108,18 @@ def resolve_profile(profile, cfg):
     key = profile if profile in profiles else "not_sure"
     return key, profiles[key]
 
-
 def evaluate(validated, cfg=None, profile="non_dialysis"):
     cfg = cfg or load_config()
     messages = cfg["messages"]
     profile_key, prof = resolve_profile(profile, cfg)
 
-    fields = {n: evaluate_field(n, info, cfg) for n, info in validated["fields"].items()}
+    fields = {n: evaluate_field(n, f, cfg) for n, f in validated["fields"].items()}
     potassium_tier_now = fields["potassium"]["tier"]
+    potassium_value = fields["potassium"]["value"]
     critical = potassium_tier_now in ("critical", "critical_low")
 
     alerts = []
+    info_messages = []
     nutrients_to_limit = []
     show_avoid_list = False
 
@@ -142,10 +143,12 @@ def evaluate(validated, cfg=None, profile="non_dialysis"):
         else:
             guidance = "allowed"
             if potassium_tier_now == "caution":
-                alerts.append(messages["caution_potassium"])
+                alerts.append(messages["caution_potassium"].format(value=potassium_value))
                 nutrients_to_limit.append("potassium")
             elif potassium_tier_now == "low":
-                alerts.append(messages["low_potassium"])
+                alerts.append(messages["low_potassium"].format(value=potassium_value))
+            elif potassium_tier_now == "normal":
+                info_messages.append(messages["normal_potassium"].format(value=potassium_value))
             if fields["phosphorus"]["tier"] == "above_range":
                 nutrients_to_limit.append("phosphorus")
 
@@ -160,10 +163,10 @@ def evaluate(validated, cfg=None, profile="non_dialysis"):
         "nutrients_to_limit": nutrients_to_limit,
         "show_avoid_list": show_avoid_list,
         "alerts": alerts,
+        "info": info_messages,
         "requires_confirmation": any(f["needs_confirmation"] for f in fields.values()),
         "validation_messages": validated.get("messages", []),
     }
-
 
 def reference_guidance(cfg=None):
     cfg = cfg or load_config()

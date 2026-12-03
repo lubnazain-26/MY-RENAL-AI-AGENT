@@ -91,7 +91,8 @@ else:
     show = None
 
 if show is None:
-    st.success("No alerts from these results. Your dietitian still sets your personal targets.")
+    st.success(result["info"][0] if result["info"] else
+        "No alerts from these results. Your dietitian still sets your personal targets.")
 else:
     for a in result["alerts"]:
         show(a)

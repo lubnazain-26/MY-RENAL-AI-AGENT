@@ -173,3 +173,13 @@ def test_caution_marks_nutrients_to_limit():
 
 def test_normal_values_have_nothing_to_limit():
     assert run()["nutrients_to_limit"] == []
+
+def test_normal_potassium_gets_info_message_not_alert():
+    r = run(k=(4.2, "mmol/L"))
+    assert r["alerts"] == []
+    assert "4.2" in r["info"][0]
+
+
+def test_caution_message_contains_the_value():
+    r = run(k=(5.3, "mmol/L"))
+    assert "5.3" in r["alerts"][0]
