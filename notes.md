@@ -228,3 +228,55 @@ Foods with a missing nutrient (these will be treated as UNKNOWN):
 
 
 
+## Live deployment (checked 4 Dec 2026)
+- Live link: [(https://my-renal-ai-agent.streamlit.app/)]w
+- Hosting: Streamlit Community Cloud, free plan. Repo is private, app is set to public
+- Python version chosen: [3.13 or 3.12]
+- Secret name: GEMINI_API_KEY (stored in the app settings, never in the repo)
+- The free app can go to sleep. Open it a few minutes before any demo
+- Tested in an incognito window: critical case, caution case with a live model answer, phone view
+- Session cap: 15 questions (a refresh resets it, so it does not protect the quota)
+
+## Gemini key and quota
+- Project: Default Gemini Project (limits are tracked per project)
+- Usage over 28 days (to 3 Dec): 122 requests, 71,387 input tokens, 6,247 output tokens
+- One overload day (about 21 to 22 Nov): many 503, 429 and 504 errors from retries
+- Limits per model (RPM / TPM / RPD): [fill from the rate limit page]
+- Billing tier: [Free / paid]
+- Decision pending: separate project for the live app, cached answers, or a small prepay
+
+## Competition facts (from the guide, to recheck in the portal)
+- Portal opens 4 Dec 2026, closes 4 Jan 2027. Semi-finalists end of Jan, semi-finals in March, Grand Finale 6 May
+- Four components: working prototype with test link, pitch deck (12 content slides plus cover and closing), 2-minute demo video embedded in slide 4, 6-minute pitch video (face visible throughout, English, 1080p, unlisted link)
+- The test link must stay live until the end of the Championship
+- Canvas: 12 sections, 4 questions each. Agent Card: 13 prompts. Drafts are in the doc [link]
+- Eligibility and technical rules are NOT in the guide: read them in the portal. Questions: createaiagents@bncpublishing.net
+- Scoring: value 20, technical 20, safety 15, innovation 15, business 20, pitch 10
+
+## Evidence for the deck (measured, not estimated)
+- Parser: 30 of 30 fields on 6 synthetic reports (missing value, two dates, mEq/L, mg/dL, value printed as >90)
+- Adversarial log: 16 prompts. Failures found and fixed: medicine advice, wrong follow-up for an unknown food, caution alert missing, Arabic answer not checked, assumed portions
+- Automated tests: [confirm the number]
+- Food data: 37 USDA foods (SR Legacy), values per 100 g with household portions
+- Guardrail: input and output checks written in code
+
+## Questions for a dietitian or nephrologist
+1. Which potassium thresholds would you use for caution and critical?
+2. In the caution range, should the app keep giving food guidance, and what wording would you use?
+3. Should the avoid-foods note for critical potassium ever be switched on?
+4. How do you classify foods as high or low in potassium or phosphorus (cut-off and source)?
+5. Should results at G1 or G2 get guidance? (The app currently shows a message but still allows it)
+6. What would a dialysis rule set need, and does the blood sample timing change how results are read?
+7. Review the patient-facing messages in rules_config.json
+
+## Questions for my supervisor
+- Ethics approval for talking to clinicians or patients
+- Using the same prototype in an external competition (deadline 4 Jan 2027): allowed? what to declare?
+- Policy on declaring AI tools used in development and writing
+
+## Open items
+- Interviews: wait for the ethics answer. Do not contact patients or clinicians before that
+- Real report upload in the web app (uses quota, keep the sample picker as default)
+- Trend graph and doctor note
+- Cost per task: measure tokens per answered question, then multiply by the current price
+- University final specification due 15 Dec 2026
