@@ -1,0 +1,30 @@
+{
+  "_status": "PROPOSED. Not reviewed by a clinician. A trend describes the numbers only and does not say what they mean.",
+  "min_points": 3,
+  "min_total_change": {"potassium": 0.2, "phosphorus": 0.1, "egfr": 3},
+  "messages": {
+    "rising": "{label} has risen across your last {n} reports ({first} to {last} {unit}, {d1} to {d2}).",
+    "falling": "{label} has fallen across your last {n} reports ({first} to {last} {unit}, {d1} to {d2}).",
+    "stable": "{label} has been steady across your last {n} reports ({first} to {last} {unit}).",
+    "mixed": "{label} shows no clear direction across your reports yet.",
+    "not_enough_data": "There are not enough confirmed results yet to describe a trend for {label} ({n} found, at least {min_points} needed)."
+  },
+  "after_trends": "A trend only describes the numbers. It cannot tell what they mean for you, so please share it with your care team.",
+  "tier_phrases": {
+    "normal": "within the typical range used by this app",
+    "caution": "above the typical range used by this app",
+    "critical": "in the range this app treats as urgent, so please contact your doctor today",
+    "low": "below the typical range used by this app",
+    "critical_low": "in the range this app treats as urgent, so please contact your doctor today"
+  },
+  "note": {
+    "title": "SUMMARY FOR MY CARE TEAM",
+    "intro": "Prepared by a prototype app from results I confirmed. The data shown here is synthetic demo data. This is not medical advice and has not been reviewed by a clinician.",
+    "questions": [
+      "Do my potassium and phosphorus targets need to change?",
+      "Are these changes expected, and when should I have my next blood test?",
+      "Would you like me to change anything in my current diet plan?"
+    ],
+    "footer": "The typical ranges used by this app are proposals and may differ from my laboratory's ranges."
+  }
+}

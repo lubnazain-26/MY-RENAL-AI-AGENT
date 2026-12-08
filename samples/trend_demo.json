@@ -1,0 +1,28 @@
+{
+  "_note": "Synthetic demo data. Not a real patient.",
+  "scenarios": {
+    "Rising potassium and phosphorus, falling eGFR": [
+      {"report_date": "2026-06-10", "potassium": {"value": 4.4, "unit": "mmol/L"}, "phosphorus": {"value": 1.05, "unit": "mmol/L"}, "egfr": {"value": 38, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-07-12", "potassium": {"value": 4.6, "unit": "mmol/L"}, "phosphorus": {"value": 1.12, "unit": "mmol/L"}, "egfr": {"value": 36, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 140, "unit": "mmol/L"}},
+      {"report_date": "2026-08-14", "potassium": {"value": 4.8, "unit": "mmol/L"}, "phosphorus": {"value": 1.20, "unit": "mmol/L"}, "egfr": {"value": 34, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 138, "unit": "mmol/L"}},
+      {"report_date": "2026-09-15", "potassium": {"value": 5.0, "unit": "mmol/L"}, "phosphorus": {"value": 1.29, "unit": "mmol/L"}, "egfr": {"value": 32, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-10-14", "potassium": {"value": 5.3, "unit": "mmol/L"}, "phosphorus": {"value": 1.40, "unit": "mmol/L"}, "egfr": {"value": 30, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 141, "unit": "mmol/L"}},
+      {"report_date": "2026-11-12", "potassium": {"value": 5.5, "unit": "mmol/L"}, "phosphorus": {"value": 1.52, "unit": "mmol/L"}, "egfr": {"value": 28, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}}
+    ],
+    "Stable results": [
+      {"report_date": "2026-06-10", "potassium": {"value": 4.5, "unit": "mmol/L"}, "phosphorus": {"value": 1.10, "unit": "mmol/L"}, "egfr": {"value": 41, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-07-12", "potassium": {"value": 4.6, "unit": "mmol/L"}, "phosphorus": {"value": 1.12, "unit": "mmol/L"}, "egfr": {"value": 41, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 140, "unit": "mmol/L"}},
+      {"report_date": "2026-08-14", "potassium": {"value": 4.5, "unit": "mmol/L"}, "phosphorus": {"value": 1.09, "unit": "mmol/L"}, "egfr": {"value": 40, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-09-15", "potassium": {"value": 4.6, "unit": "mmol/L"}, "phosphorus": {"value": 1.11, "unit": "mmol/L"}, "egfr": {"value": 41, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 140, "unit": "mmol/L"}},
+      {"report_date": "2026-10-14", "potassium": {"value": 4.5, "unit": "mmol/L"}, "phosphorus": {"value": 1.10, "unit": "mmol/L"}, "egfr": {"value": 40, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-11-12", "potassium": {"value": 4.6, "unit": "mmol/L"}, "phosphorus": {"value": 1.12, "unit": "mmol/L"}, "egfr": {"value": 41, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 140, "unit": "mmol/L"}}
+    ],
+    "Messy history: units, a missing value and an undated report": [
+      {"report_date": "2026-08-10", "potassium": {"value": 4.8, "unit": "mmol/L"}, "phosphorus": {"value": 1.20, "unit": "mmol/L"}, "egfr": {"value": 33, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-09-12", "potassium": {"value": 4.9, "unit": "mEq/L"}, "phosphorus": null, "egfr": {"value": 32, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 140, "unit": "mEq/L"}},
+      {"report_date": "2026-10-14", "potassium": {"value": 5.0, "unit": "mmol/L"}, "phosphorus": {"value": 4.0, "unit": "mg/dL"}, "egfr": {"value": 32, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": null, "potassium": {"value": 5.4, "unit": "mmol/L"}, "phosphorus": {"value": 4.3, "unit": "mg/dL"}, "egfr": {"value": 31, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}},
+      {"report_date": "2026-11-20", "potassium": {"value": 5.1, "unit": "mmol/L"}, "phosphorus": {"value": 4.2, "unit": "mg/dL"}, "egfr": {"value": 31, "unit": "mL/min/1.73 m2"}, "sodium": {"value": 139, "unit": "mmol/L"}}
+    ]
+  }
+}
