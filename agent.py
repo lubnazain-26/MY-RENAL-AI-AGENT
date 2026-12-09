@@ -64,8 +64,19 @@ def get_client():
     return _client
 
 
+USAGE = {"calls": 0, "input": 0, "output": 0, "thinking": 0}
+
+
 def default_generate(model, contents, config):
-    return get_client().models.generate_content(model=model, contents=contents, config=config)
+    response = get_client().models.generate_content(model=model, contents=contents, config=config)
+    u = response.usage_metadata
+    USAGE["calls"] += 1
+    USAGE["input"] += u.prompt_token_count or 0
+    USAGE["output"] += u.candidates_token_count or 0
+    USAGE["thinking"] += getattr(u, "thoughts_token_count", 0) or 0
+    print(f"   [usage] model={model} input={u.prompt_token_count} output={u.candidates_token_count} "
+          f"thinking={getattr(u, 'thoughts_token_count', 0)}")
+    return response
 
 
 def build_context(rules_result):

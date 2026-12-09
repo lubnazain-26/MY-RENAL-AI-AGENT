@@ -24,3 +24,6 @@ for q in QUESTIONS:
     print(r["text"])
     print("tool calls:", [(c["args"], c["result_status"]) for c in r["trail"]["tool_calls"]])
     print()
+
+import agent
+print("TOTAL USAGE:", agent.USAGE)
