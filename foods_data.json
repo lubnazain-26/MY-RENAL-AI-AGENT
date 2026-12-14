@@ -68,7 +68,8 @@
         "label": "cup, mashed",
         "grams": 225.0
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "potato_raw": {
     "fdc_id": 170026,
@@ -119,7 +120,8 @@
         "label": "Potato medium (2-1/4\" to 3-1/4\" dia)",
         "grams": 213.0
       }
-    ]
+    ],
+    "group": "starchy_veg"
   },
   "potato_boiled": {
     "fdc_id": 170438,
@@ -160,7 +162,8 @@
         "label": "potato (2-1/2\" dia, sphere)",
         "grams": 136.0
       }
-    ]
+    ],
+    "group": "starchy_veg"
   },
   "spinach_raw": {
     "fdc_id": 168462,
@@ -211,7 +214,8 @@
         "label": "package (10 oz)",
         "grams": 284.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "spinach_boiled": {
     "fdc_id": 168463,
@@ -247,7 +251,8 @@
         "label": "cup",
         "grams": 180.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "beets_raw": {
     "fdc_id": 169145,
@@ -288,7 +293,8 @@
         "label": "cup",
         "grams": 136.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "beets_boiled": {
     "fdc_id": 169146,
@@ -329,7 +335,8 @@
         "label": "cup slices",
         "grams": 85.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "beet_greens_raw": {
     "fdc_id": 170375,
@@ -375,7 +382,8 @@
         "label": "cup (1\" pieces)",
         "grams": 19.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "beet_greens_boiled": {
     "fdc_id": 170376,
@@ -416,7 +424,8 @@
         "label": "cup (1\" pieces)",
         "grams": 72.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "asparagus_raw": {
     "fdc_id": 168389,
@@ -477,7 +486,8 @@
         "label": "spear, small (5\" long or less)",
         "grams": 12.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "asparagus_boiled": {
     "fdc_id": 168390,
@@ -518,7 +528,8 @@
         "label": "cup",
         "grams": 90.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "chard_raw": {
     "fdc_id": 169991,
@@ -559,7 +570,8 @@
         "label": "cup",
         "grams": 36.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "chard_boiled": {
     "fdc_id": 170401,
@@ -595,7 +607,8 @@
         "label": "cup, chopped",
         "grams": 175.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "dates_medjool": {
     "fdc_id": 168191,
@@ -631,7 +644,8 @@
         "label": "date, pitted",
         "grams": 24.0
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "dates_deglet_noor": {
     "fdc_id": 171726,
@@ -672,7 +686,8 @@
         "label": "date, pitted",
         "grams": 7.1
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "kale_raw": {
     "fdc_id": 168421,
@@ -708,7 +723,8 @@
         "label": "cup",
         "grams": 21.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "kale_boiled": {
     "fdc_id": 169238,
@@ -744,7 +760,8 @@
         "label": "cup",
         "grams": 118.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "rice_white_cooked": {
     "fdc_id": 168878,
@@ -780,7 +797,8 @@
         "label": "cup",
         "grams": 158.0
       }
-    ]
+    ],
+    "group": "grain_bread"
   },
   "chicken_breast_roasted": {
     "fdc_id": 171477,
@@ -826,7 +844,8 @@
         "label": "breast, bone and skin removed",
         "grams": 86.0
       }
-    ]
+    ],
+    "group": "meat_fish_egg"
   },
   "lentils_boiled": {
     "fdc_id": 172421,
@@ -867,7 +886,8 @@
         "label": "tbsp",
         "grams": 12.3
       }
-    ]
+    ],
+    "group": "legume"
   },
   "egg_hard_boiled": {
     "fdc_id": 173424,
@@ -913,7 +933,8 @@
         "label": "large",
         "grams": 50.0
       }
-    ]
+    ],
+    "group": "meat_fish_egg"
   },
   "apple_raw": {
     "fdc_id": 168202,
@@ -964,7 +985,8 @@
         "label": "small",
         "grams": 129.0
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "tomato_raw": {
     "fdc_id": 170457,
@@ -1060,7 +1082,8 @@
         "label": "plum tomato",
         "grams": 62.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "yogurt_plain_whole": {
     "fdc_id": 171284,
@@ -1111,7 +1134,8 @@
         "label": "cup (8 fl oz)",
         "grams": 245.0
       }
-    ]
+    ],
+    "group": "dairy"
   },
   "avocado_raw": {
     "fdc_id": 171705,
@@ -1167,7 +1191,8 @@
         "label": "avocado, NS as to Florida or California",
         "grams": 201.0
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "orange_raw": {
     "fdc_id": 169918,
@@ -1213,7 +1238,8 @@
         "label": "cup sections, without membranes",
         "grams": 185.0
       }
-    ]
+    ],
+    "group": "fruit"
   },
   "sweet_potato_baked": {
     "fdc_id": 168483,
@@ -1264,7 +1290,8 @@
         "label": "medium (2\" dia, 5\" long, raw)",
         "grams": 114.0
       }
-    ]
+    ],
+    "group": "starchy_veg"
   },
   "almonds": {
     "fdc_id": 170567,
@@ -1325,7 +1352,8 @@
         "label": "cup, sliced",
         "grams": 92.0
       }
-    ]
+    ],
+    "group": "nuts_seeds"
   },
   "cabbage_raw": {
     "fdc_id": 169975,
@@ -1396,7 +1424,8 @@
         "label": "head, small (about 4-1/2\" dia)",
         "grams": 714.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "cucumber_raw": {
     "fdc_id": 168409,
@@ -1437,7 +1466,8 @@
         "label": "cup slices",
         "grams": 52.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "cauliflower_raw": {
     "fdc_id": 169986,
@@ -1493,7 +1523,8 @@
         "label": "cup chopped (1/2\" pieces)",
         "grams": 107.0
       }
-    ]
+    ],
+    "group": "vegetable"
   },
   "pita_white": {
     "fdc_id": 174915,
@@ -1534,7 +1565,8 @@
         "label": "pita, large (6-1/2\" dia)",
         "grams": 60.0
       }
-    ]
+    ],
+    "group": "grain_bread"
   },
   "tuna_light_canned_water": {
     "fdc_id": 171986,
@@ -1575,7 +1607,8 @@
         "label": "can",
         "grams": 165.0
       }
-    ]
+    ],
+    "group": "meat_fish_egg"
   },
   "coffee_brewed": {
     "fdc_id": 171890,
@@ -1621,7 +1654,8 @@
         "label": "fl oz",
         "grams": 178.0
       }
-    ]
+    ],
+    "group": "drink"
   },
   "milk_whole": {
     "fdc_id": 171265,
@@ -1672,7 +1706,8 @@
         "label": "quart",
         "grams": 976.0
       }
-    ]
+    ],
+    "group": "dairy"
   },
   "chickpeas_boiled": {
     "fdc_id": 173757,
@@ -1708,7 +1743,8 @@
         "label": "cup",
         "grams": 164.0
       }
-    ]
+    ],
+    "group": "legume"
   },
   "cheddar_sharp_sliced": {
     "fdc_id": 170899,
@@ -1754,6 +1790,81 @@
         "label": "slice (2/3 oz)",
         "grams": 19.0
       }
-    ]
+    ],
+    "group": "dairy"
+  },
+  "pita_whole_wheat": {
+    "fdc_id": 174916,
+    "description": "Bread, pita, whole-wheat",
+    "data_type": "SR Legacy",
+    "form": "whole-wheat",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 9.8,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 2.87,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 180.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 170.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 421.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "pita, large (6-1/2\" dia)",
+        "grams": 64.0
+      },
+      {
+        "amount": 1.0,
+        "label": "pita, small  (4\" dia)",
+        "grams": 28.0
+      }
+    ],
+    "group": "grain_bread"
+  },
+  "labneh_proxy": {
+    "fdc_id": 171304,
+    "description": "Yogurt, Greek, plain, whole milk",
+    "data_type": "SR Legacy",
+    "form": "plain Greek, whole milk",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 9.0,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 4.0,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 135.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 141.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 35.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [],
+    "group": "dairy",
+    "note": "Proxy: strained Greek yogurt is used for labneh. Real labneh varies."
   }
 }

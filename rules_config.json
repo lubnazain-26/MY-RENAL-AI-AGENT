@@ -11,6 +11,11 @@
   },
 
   "critical_potassium_show_avoid_list": false,
+    "swaps": {
+    "_status": "PROPOSED. Not reviewed by a clinician.",
+    "min_reduction": 0.2,
+    "max_results": 3
+  },
 
   "egfr_categories": [
     {"category": "G1", "min": 90},

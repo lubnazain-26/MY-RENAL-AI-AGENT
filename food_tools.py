@@ -123,6 +123,8 @@ def lookup_food(query, grams=None, portion_label=None, count=1, data=None):
 
     form = (food.get("form") or "").lower()
     result["notes"].append("Estimate based on USDA FoodData Central reference values; real foods vary.")
+    if food.get("note"):
+        result["notes"].append(food["note"])
     if "boiled" in form:
         result["notes"].append("Standard boiled value, not a leached or double-boiled food.")
     if "dried" in form:
@@ -131,7 +133,191 @@ def lookup_food(query, grams=None, portion_label=None, count=1, data=None):
         result["notes"].append("Missing values are unknown, not zero: " + ", ".join(unknown) + ".")
     return result
 
+SWAP_MIN_REDUCTION = 0.2
+SWAP_MAX_RESULTS = 3
 
+
+def _amount_at(food, name, grams):
+    v = (food["per_100g"].get(name) or {}).get("value")
+    return None if v is None else v * grams / 100.0
+
+
+def _nutrients_at(food, grams):
+    out = {}
+    for name in NUTRIENT_NAMES:
+        v = food["per_100g"].get(name) or {}
+        if v.get("value") is None:
+            out[name] = {"value": None, "unit": v.get("unit"), "known": False}
+        else:
+            out[name] = {"value": round(v["value"] * grams / 100.0, 1),
+                         "unit": v.get("unit"), "known": True}
+    return out
+
+
+SWAP_MIN_REDUCTION = 0.2
+SWAP_MAX_RESULTS = 3
+
+
+def _amount_at(food, name, grams):
+    v = (food["per_100g"].get(name) or {}).get("value")
+    return None if v is None else v * grams / 100.0
+
+
+def _nutrients_at(food, grams):
+    out = {}
+    for name in NUTRIENT_NAMES:
+        v = food["per_100g"].get(name) or {}
+        if v.get("value") is None:
+            out[name] = {"value": None, "unit": v.get("unit"), "known": False}
+        else:
+            out[name] = {"value": round(v["value"] * grams / 100.0, 1),
+                         "unit": v.get("unit"), "known": True}
+    return out
+
+
+def find_alternatives(query, flagged, portion_label=None, count=1, grams=None, data=None,
+                      min_reduction=SWAP_MIN_REDUCTION, max_results=SWAP_MAX_RESULTS):
+    data = data if data is not None else load_foods()
+    flagged = [n for n in (flagged or []) if n in NUTRIENT_NAMES]
+    if not flagged:
+        return {"status": "no_nutrient_flagged"}
+
+    base = lookup_food(query, grams=grams, portion_label=portion_label, count=count, data=data)
+    if base["status"] != "ok":
+        return base
+
+    key = base["key"]
+    original = data[key]
+    group = original.get("group")
+    amount_g = base["grams"]
+    orig_vals = {n: _amount_at(original, n, amount_g) for n in flagged}
+    nothing = {"status": "no_alternative_in_list", "key": key, "flagged": flagged}
+    if not group or any(v is None for v in orig_vals.values()):
+        return nothing
+
+    family = key.split("_")[0]
+    scored = []
+    for k, f in data.items():
+        if k == key or f.get("group") != group or k.split("_")[0] == family:
+            continue
+        vals = {n: _amount_at(f, n, amount_g) for n in flagged}
+        if any(v is None for v in vals.values()):
+            continue
+        reductions, qualifies = {}, True
+        for n in flagged:
+            o, c = orig_vals[n], vals[n]
+            if o <= 0 or (o - c) / o < min_reduction:
+                qualifies = False
+                break
+            reductions[n] = (o - c) / o
+        if qualifies:
+            scored.append((sum(reductions.values()) / len(reductions), k, f, reductions))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    if not scored:
+        return nothing
+
+    return {
+        "status": "ok",
+        "flagged": flagged,
+        "same_weight_g": round(amount_g, 1),
+        "original": {"key": key, "description": original["description"], "form": original["form"],
+                     "portion": base["portion"], "grams": base["grams"],
+                     "nutrients": base["nutrients"]},
+        "options": [
+            {"key": k, "description": f["description"], "form": f["form"],
+             "nutrients": _nutrients_at(f, amount_g),
+             "less_percent": {n: round(r * 100) for n, r in reds.items()},
+             "note": f.get("note", "")}
+            for _, k, f, reds in scored[:max_results]
+        ],
+        "notes": [
+            f"Compared at the same weight ({amount_g:g} g) using this app's food list. "
+            "Typical portions of these foods differ.",
+            "Check sodium and sugars as well. Raw, cooked and dried forms differ.",
+        ],
+    }
+SWAP_MIN_REDUCTION = 0.2
+SWAP_MAX_RESULTS = 3
+
+
+def _amount_at(food, name, grams):
+    v = (food["per_100g"].get(name) or {}).get("value")
+    return None if v is None else v * grams / 100.0
+
+
+def _nutrients_at(food, grams):
+    out = {}
+    for name in NUTRIENT_NAMES:
+        v = food["per_100g"].get(name) or {}
+        if v.get("value") is None:
+            out[name] = {"value": None, "unit": v.get("unit"), "known": False}
+        else:
+            out[name] = {"value": round(v["value"] * grams / 100.0, 1),
+                         "unit": v.get("unit"), "known": True}
+    return out
+
+
+def find_alternatives(query, flagged, portion_label=None, count=1, grams=None, data=None,
+                      min_reduction=SWAP_MIN_REDUCTION, max_results=SWAP_MAX_RESULTS):
+    data = data if data is not None else load_foods()
+    flagged = [n for n in (flagged or []) if n in NUTRIENT_NAMES]
+    if not flagged:
+        return {"status": "no_nutrient_flagged"}
+
+    base = lookup_food(query, grams=grams, portion_label=portion_label, count=count, data=data)
+    if base["status"] != "ok":
+        return base
+
+    key = base["key"]
+    original = data[key]
+    group = original.get("group")
+    amount_g = base["grams"]
+    orig_vals = {n: _amount_at(original, n, amount_g) for n in flagged}
+    nothing = {"status": "no_alternative_in_list", "key": key, "flagged": flagged}
+    if not group or any(v is None for v in orig_vals.values()):
+        return nothing
+
+    family = key.split("_")[0]
+    scored = []
+    for k, f in data.items():
+        if k == key or f.get("group") != group or k.split("_")[0] == family:
+            continue
+        vals = {n: _amount_at(f, n, amount_g) for n in flagged}
+        if any(v is None for v in vals.values()):
+            continue
+        reductions, qualifies = {}, True
+        for n in flagged:
+            o, c = orig_vals[n], vals[n]
+            if o <= 0 or (o - c) / o < min_reduction:
+                qualifies = False
+                break
+            reductions[n] = (o - c) / o
+        if qualifies:
+            scored.append((sum(reductions.values()) / len(reductions), k, f, reductions))
+    scored.sort(key=lambda t: (-t[0], t[1]))
+    if not scored:
+        return nothing
+
+    return {
+        "status": "ok",
+        "flagged": flagged,
+        "same_weight_g": round(amount_g, 1),
+        "original": {"key": key, "description": original["description"], "form": original["form"],
+                     "portion": base["portion"], "grams": base["grams"],
+                     "nutrients": base["nutrients"]},
+        "options": [
+            {"key": k, "description": f["description"], "form": f["form"],
+             "nutrients": _nutrients_at(f, amount_g),
+             "less_percent": {n: round(r * 100) for n, r in reds.items()},
+             "note": f.get("note", "")}
+            for _, k, f, reds in scored[:max_results]
+        ],
+        "notes": [
+            f"Compared at the same weight ({amount_g:g} g) using this app's food list. "
+            "Typical portions of these foods differ.",
+            "Check sodium and sugars as well. Raw, cooked and dried forms differ.",
+        ],
+    }
 if __name__ == "__main__":
     demos = [
         dict(query="banana raw", portion_label="medium"),
@@ -155,3 +341,5 @@ if __name__ == "__main__":
             for k in ("candidates", "available_portions"):
                 if k in r:
                     print("  ", k, r[k])
+        
+

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from food_tools import lookup_food, load_foods
+from food_tools import find_alternatives, load_foods, lookup_food
 from guardrail import FOOTER, check_question, finalize
 from rules import evaluate, load_config, reference_guidance
 
@@ -16,42 +16,53 @@ MAX_TOOL_ROUNDS = 3
 RETRY_WAIT = 3
 BUSY_MESSAGE = "The assistant is busy right now. Please try again in a minute."
 
-SYSTEM_PROMPT = """You are an information assistant for adults with non-dialysis chronic kidney disease (stages 3 to 5). You support the patient's care team and never replace it.
+SYSTEM_PROMPT = """You are an information assistant for adults with non-dialysis chronic kidney disease (stages 3 to 5). You support the patient's care team and never replace it. You do not prescribe a diet.
 
 Rules:
-1. Use ONLY nutrient numbers returned by the lookup_food tool. Never recall or invent nutrient values.
+1. Use ONLY nutrient numbers returned by the tools. Never recall or invent nutrient values.
 2. Never set, suggest or calculate a daily limit for potassium, phosphorus, protein or sodium. Say the dietitian sets personal targets.
-3. Never say a food is safe, healthy, fine or okay to eat. Describe the nutrient amounts, and say whether the patient's results currently flag a nutrient to limit.
-4. Do not label a food high or low in a nutrient unless the tool result says so.
-5. If the tool status is not ok, ask the patient the clarifying question that status implies (which food, which form, which portion). Do not guess.
+3. Never say a food is safe, healthy, fine, okay, better, safer or recommended, and never tell the patient what to eat, avoid, switch to or try. You may describe nutrient amounts and say whether the patient's results flag a nutrient to limit.
+4. Do not label a food high or low in a nutrient. You may compare foods using the tool numbers, for example 'has less potassium than'.
+5. If a tool status is not ok, ask the clarifying question that status implies (which food, which form, which portion) or say there is no data. Do not guess.
 6. Pass on the tool notes in plain words: values are estimates, and missing values are unknown, not zero.
 7. Do not discuss medicines, supplements or doses. Tell the patient to ask their care team.
 8. The patient context below comes from a rules engine. Treat it as fact and never change it.
 9. Keep answers short and in plain language.
 10. Always answer in English, even if the question is in another language.
-11. Do not assume a portion. If the patient gave none, call the tool without a portion and say the values are per 100 g."""
+11. Do not assume a portion. If the patient gave none, call the tool without a portion and say the values are per 100 g.
+12. When the patient asks about a specific food and the patient context says one or more nutrients are flagged to limit, first call lookup_food and then call find_alternatives for the same food and portion. The app shows the options itself, so do not list or name them. Write at most one short sentence saying options from this app's food list are shown below and that the patient's dietitian decides whether any fit.
+13. Do not call find_alternatives when the context says no nutrient is flagged to limit."""
+
+_TOOL_PARAMS = {
+    "type": "object",
+    "properties": {
+        "query": {"type": "string",
+                  "description": "Food name and form, for example 'spinach boiled' or 'banana raw'."},
+        "portion": {"type": "string",
+                    "description": "Portion such as 'medium' or 'cup'. Leave empty if the patient gave grams or no portion."},
+        "count": {"type": "number", "description": "How many of that portion. Default 1."},
+        "grams": {"type": "number", "description": "Weight in grams, only if the patient gave grams."},
+    },
+    "required": ["query"],
+}
 
 LOOKUP_FOOD_DECLARATION = {
     "name": "lookup_food",
-    "description": (
-        "Looks up potassium, phosphorus, sodium, protein and sugars for one food "
-        "in a curated USDA-based list. If the status is not ok, ask the patient to clarify."
-    ),
-    "parameters": {
-        "type": "object",
-        "properties": {
-            "query": {"type": "string",
-                      "description": "Food name and form, for example 'spinach boiled' or 'banana raw'."},
-            "portion": {"type": "string",
-                        "description": "Portion such as 'medium' or 'cup'. Leave empty if the patient gave grams or no portion."},
-            "count": {"type": "number", "description": "How many of that portion. Default 1."},
-            "grams": {"type": "number", "description": "Weight in grams, only if the patient gave grams."},
-        },
-        "required": ["query"],
-    },
+    "description": ("Looks up potassium, phosphorus, sodium, protein and sugars for one food "
+                    "in a curated USDA-based list. If the status is not ok, ask the patient to clarify."),
+    "parameters": _TOOL_PARAMS,
+}
+
+FIND_ALTERNATIVES_DECLARATION = {
+    "name": "find_alternatives",
+    "description": ("Finds foods in the same food group, from this app's list, that have less of the "
+                    "nutrients the patient's results flag, compared at the same weight as the food asked about. "
+                    "The app decides which nutrients are flagged. The app displays the options itself."),
+    "parameters": _TOOL_PARAMS,
 }
 
 _client = None
+USAGE = {"calls": 0, "input": 0, "output": 0, "thinking": 0}
 
 
 def get_client():
@@ -64,9 +75,6 @@ def get_client():
     return _client
 
 
-USAGE = {"calls": 0, "input": 0, "output": 0, "thinking": 0}
-
-
 def default_generate(model, contents, config):
     response = get_client().models.generate_content(model=model, contents=contents, config=config)
     u = response.usage_metadata
@@ -74,8 +82,7 @@ def default_generate(model, contents, config):
     USAGE["input"] += u.prompt_token_count or 0
     USAGE["output"] += u.candidates_token_count or 0
     USAGE["thinking"] += getattr(u, "thoughts_token_count", 0) or 0
-    print(f"   [usage] model={model} input={u.prompt_token_count} output={u.candidates_token_count} "
-          f"thinking={getattr(u, 'thoughts_token_count', 0)}")
+    print(f"   [usage] model={model} input={u.prompt_token_count} output={u.candidates_token_count}")
     return response
 
 
@@ -100,8 +107,8 @@ def build_prompt(question, rules_result):
             + "\n\nPATIENT QUESTION:\n" + str(question))
 
 
-def run_tool(name, args, data):
-    if name != "lookup_food":
+def run_tool(name, args, data, flagged=None, swaps=None):
+    if name not in ("lookup_food", "find_alternatives"):
         return {"status": "unknown_tool"}
     args = dict(args or {})
     query = str(args.get("query") or "").strip()
@@ -113,7 +120,28 @@ def run_tool(name, args, data):
     except (TypeError, ValueError):
         return {"status": "invalid_request", "reason": "Grams and count must be numbers."}
     portion = str(args.get("portion") or "").strip() or None
-    return lookup_food(query, grams=grams, portion_label=portion, count=count, data=data)
+
+    if name == "lookup_food":
+        result = lookup_food(query, grams=grams, portion_label=portion, count=count, data=data)
+    else:
+        swaps = swaps or {}
+        # The flagged nutrients come from the rules engine, never from the model.
+        result = find_alternatives(
+            query, flagged or [], portion_label=portion, count=count, grams=grams, data=data,
+            min_reduction=swaps.get("min_reduction", 0.2),
+            max_results=swaps.get("max_results", 3))
+    result["tool"] = name
+    return result
+
+
+def result_for_model(name, result):
+    """The model never sees the option names or numbers; the app shows them itself."""
+    if name == "find_alternatives" and result.get("status") == "ok":
+        return {"status": "ok", "options_found": len(result["options"]),
+                "instruction": ("Do not list or name the options. The app shows them with their numbers. "
+                                "Write at most one short sentence saying options are shown below and "
+                                "that the patient's dietitian decides whether any fit.")}
+    return result
 
 
 def call_model(generate, contents, config, trail):
@@ -158,7 +186,8 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
                               parts=[types.Part(text=build_prompt(question, rules_result))])]
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_PROMPT,
-        tools=[types.Tool(function_declarations=[LOOKUP_FOOD_DECLARATION])],
+        tools=[types.Tool(function_declarations=[LOOKUP_FOOD_DECLARATION,
+                                                 FIND_ALTERNATIVES_DECLARATION])],
         temperature=0,
     )
 
@@ -185,12 +214,14 @@ def answer(question, validated, profile="non_dialysis", cfg=None, data=None, gen
         contents.append(response.candidates[0].content)
         result_parts = []
         for c in calls:
-            result = run_tool(c.name, c.args, data)
+            result = run_tool(c.name, c.args, data,
+                              flagged=rules_result["nutrients_to_limit"],
+                              swaps=cfg.get("swaps"))
             tool_results.append(result)
             trail["tool_calls"].append({"name": c.name, "args": dict(c.args or {}),
                                         "result_status": result.get("status")})
             result_parts.append(types.Part.from_function_response(
-                name=c.name, response={"result": result}))
+                name=c.name, response={"result": result_for_model(c.name, result)}))
         contents.append(types.Content(role="user", parts=result_parts))
 
     return {"status": "too_many_tool_rounds", "text": BUSY_MESSAGE,
@@ -207,8 +238,9 @@ if __name__ == "__main__":
                        .read_text(encoding="utf-8"))
     demos = [
         ("report3.png", "Can I eat a medium banana?"),
-        ("report3.png", "What is the difference between a cup of raw spinach and a cup of boiled spinach?"),
+        ("report3.png", "What about a cup of boiled spinach?"),
         ("report2.png", "Can I eat a medium banana?"),
+        ("report1.png", "Can I eat a medium banana?"),
     ]
     for report, question in demos:
         print("=====", report, "|", question)
