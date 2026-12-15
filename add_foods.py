@@ -33,20 +33,21 @@ GROUPS = {
 
 # key: (fdcId, form, group, note). Leave the ID as None until you have found and checked it.
 NEW_FOODS = {
-    "hummus": (None, "commercial", "legume", "Generic USDA entry; real hummus varies."),
-    "falafel": (None, "home-prepared", "legume", "Generic USDA entry; real falafel varies."),
-    "chapati": (None, "plain", "grain_bread", "Generic USDA entry; real chapati varies."),
-    "rice_brown_cooked": (None, "cooked", "grain_bread", ""),
+    "hummus": (174289, "commercial", "legume", "Generic USDA entry; real hummus varies."),
+    "falafel": (172455, "home-prepared, fried", "legume", "Generic USDA entry; real falafel varies."),
+    "chapati": (171844, "plain, commercially prepared", "grain_bread",
+                "Generic USDA entry; real chapati varies."),
+    "rice_brown_cooked": (169704, "brown, long-grain, cooked", "grain_bread", ""),
     "pita_whole_wheat": (174916, "whole-wheat", "grain_bread", ""),
-    "bulgur_cooked": (None, "cooked", "grain_bread", ""),
-    "couscous_cooked": (None, "cooked", "grain_bread", ""),
-    "fava_beans_boiled": (None, "boiled, no salt", "legume", ""),
-    "feta": (None, "feta", "dairy", ""),
+    "bulgur_cooked": (170287, "cooked", "grain_bread", ""),
+    "couscous_cooked": (169700, "cooked", "grain_bread", ""),
+    "fava_beans_boiled": (173753, "mature seeds, boiled, no salt", "legume", ""),
+    "feta": (173420, "feta", "dairy", ""),
     "labneh_proxy": (171304, "plain Greek, whole milk", "dairy",
                      "Proxy: strained Greek yogurt is used for labneh. Real labneh varies."),
-    "tahini": (None, "sesame butter", "nuts_seeds", ""),
-    "eggplant_boiled": (None, "boiled, no salt", "vegetable", ""),
-    "zucchini_boiled": (None, "boiled, no salt", "vegetable", ""),
+    "tahini": (170189, "sesame butter, roasted kernels", "nuts_seeds", ""),
+    "eggplant_boiled": (169229, "boiled, drained, no salt", "vegetable", ""),
+    "zucchini_boiled": (169292, "boiled, drained, no salt", "vegetable", ""),
 }
 
 

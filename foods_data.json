@@ -1866,5 +1866,460 @@
     "portions": [],
     "group": "dairy",
     "note": "Proxy: strained Greek yogurt is used for labneh. Real labneh varies."
+  },
+  "hummus": {
+    "fdc_id": 174289,
+    "description": "Hummus, commercial",
+    "data_type": "SR Legacy",
+    "form": "commercial",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 7.78,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.62,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 181.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 312.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 426.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 15.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 246.0
+      }
+    ],
+    "group": "legume",
+    "note": "Generic USDA entry; real hummus varies."
+  },
+  "falafel": {
+    "fdc_id": 172455,
+    "description": "Falafel, home-prepared",
+    "data_type": "SR Legacy",
+    "form": "home-prepared, fried",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 13.31,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": null,
+        "unit": null
+      },
+      "phosphorus": {
+        "value": 192.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 585.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 294.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "patty (approx 2-1/4\" dia)",
+        "grams": 17.0
+      }
+    ],
+    "group": "legume",
+    "note": "Generic USDA entry; real falafel varies."
+  },
+  "chapati": {
+    "fdc_id": 171844,
+    "description": "Bread, chapati or roti, plain, commercially prepared",
+    "data_type": "SR Legacy",
+    "form": "plain, commercially prepared",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 11.25,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 2.72,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 184.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 266.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 409.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "piece",
+        "grams": 68.0
+      }
+    ],
+    "group": "grain_bread",
+    "note": "Generic USDA entry; real chapati varies."
+  },
+  "rice_brown_cooked": {
+    "fdc_id": 169704,
+    "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+    "data_type": "SR Legacy",
+    "form": "brown, long-grain, cooked",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 2.74,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.24,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 103.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 86.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 4.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 202.0
+      }
+    ],
+    "group": "grain_bread"
+  },
+  "bulgur_cooked": {
+    "fdc_id": 170287,
+    "description": "Bulgur, cooked",
+    "data_type": "SR Legacy",
+    "form": "cooked",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 3.08,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.1,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 40.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 68.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 5.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 182.0
+      },
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 8.4
+      }
+    ],
+    "group": "grain_bread"
+  },
+  "couscous_cooked": {
+    "fdc_id": 169700,
+    "description": "Couscous, cooked",
+    "data_type": "SR Legacy",
+    "form": "cooked",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 3.79,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.1,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 22.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 58.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 5.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, dry, yields",
+        "grams": 528.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, cooked",
+        "grams": 157.0
+      },
+      {
+        "amount": 1.0,
+        "label": "oz, dry, yields",
+        "grams": 86.0
+      }
+    ],
+    "group": "grain_bread"
+  },
+  "fava_beans_boiled": {
+    "fdc_id": 173753,
+    "description": "Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",
+    "data_type": "SR Legacy",
+    "form": "mature seeds, boiled, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 7.6,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.82,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 125.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 268.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 5.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup",
+        "grams": 170.0
+      }
+    ],
+    "group": "legume"
+  },
+  "feta": {
+    "fdc_id": 173420,
+    "description": "Cheese, feta",
+    "data_type": "SR Legacy",
+    "form": "feta",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 14.21,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.0,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 337.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 62.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1139.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup, crumbled",
+        "grams": 150.0
+      },
+      {
+        "amount": 1.0,
+        "label": "oz",
+        "grams": 28.35
+      },
+      {
+        "amount": 1.0,
+        "label": "cubic inch",
+        "grams": 17.0
+      },
+      {
+        "amount": 1.0,
+        "label": "wedge (1.33 oz)",
+        "grams": 38.0
+      }
+    ],
+    "group": "dairy"
+  },
+  "tahini": {
+    "fdc_id": 170189,
+    "description": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+    "data_type": "SR Legacy",
+    "form": "sesame butter, roasted kernels",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 17.0,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 0.49,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 732.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 414.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 115.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "tbsp",
+        "grams": 15.0
+      },
+      {
+        "amount": 1.0,
+        "label": "oz",
+        "grams": 28.35
+      }
+    ],
+    "group": "nuts_seeds"
+  },
+  "eggplant_boiled": {
+    "fdc_id": 169229,
+    "description": "Eggplant, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 0.83,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 3.2,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 15.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 123.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 1.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 1.0,
+        "label": "cup (1\" cubes)",
+        "grams": 99.0
+      }
+    ],
+    "group": "vegetable"
+  },
+  "zucchini_boiled": {
+    "fdc_id": 169292,
+    "description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+    "data_type": "SR Legacy",
+    "form": "boiled, drained, no salt",
+    "basis": "per 100 g",
+    "per_100g": {
+      "protein": {
+        "value": 1.14,
+        "unit": "g"
+      },
+      "sugars": {
+        "value": 1.71,
+        "unit": "g"
+      },
+      "phosphorus": {
+        "value": 37.0,
+        "unit": "mg"
+      },
+      "potassium": {
+        "value": 264.0,
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": 3.0,
+        "unit": "mg"
+      }
+    },
+    "portions": [
+      {
+        "amount": 0.5,
+        "label": "cup, mashed",
+        "grams": 120.0
+      },
+      {
+        "amount": 1.0,
+        "label": "cup, sliced",
+        "grams": 180.0
+      }
+    ],
+    "group": "vegetable"
   }
 }
