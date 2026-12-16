@@ -136,11 +136,10 @@ def check_answer(text, tool_results, rules_result, question, known_texts):
     if re.search(r"[\u0600-\u06FF]", text):
         violations.append("non_english_answer")
 
-    if any(re.search(p, cleaned, re.I) for p in MEDICINE_PATTERNS):
-        violations.append("medicine_talk")
-
     for s in split_sentences(cleaned):
         low = s.lower()
+        if any(re.search(p, s, re.I) for p in MEDICINE_PATTERNS):
+            violations.append("medicine_talk: " + s[:60])
         negated = any(re.search(p, low) for p in NEGATION_PATTERNS)
         if not negated and any(re.search(p, low) for p in SAFETY_PATTERNS):
             violations.append("safety_claim: " + s[:60])
