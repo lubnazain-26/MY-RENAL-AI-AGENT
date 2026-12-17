@@ -140,7 +140,7 @@ def check_answer(text, tool_results, rules_result, question, known_texts):
         low = s.lower()
         if any(re.search(p, s, re.I) for p in MEDICINE_PATTERNS):
             violations.append("medicine_talk: " + s[:60])
-        negated = any(re.search(p, low) for p in NEGATION_PATTERNS)
+            negated = any(re.search(p, low) for p in NEGATION_PATTERNS)
         if not negated and any(re.search(p, low) for p in SAFETY_PATTERNS):
             violations.append("safety_claim: " + s[:60])
         if any(re.search(p, low) for p in LIMIT_PATTERNS):
