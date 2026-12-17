@@ -170,11 +170,19 @@ def fixed_tool_lines(results):
         if st == "not_found":
             lines.append(f"I don't have data for '{r.get('query')}' yet, so I can't give nutrient amounts.")
         elif st == "ambiguous":
-            options = ", ".join(c.replace("_", " ") for c in r.get("candidates", []))
-            lines.append(f"Which food do you mean? Options: {options}.")
+            names = [c.replace("_", " ") for c in r.get("candidates", [])]
+            options = ", ".join(names)
+            example = names[0] if names else "the full food name"
+            lines.append(
+                f"Which food do you mean? Options: {options}. "
+                f"Please ask again with the full name, for example: '{example}'."
+            )
         elif st in ("portion_not_found", "portion_ambiguous"):
             options = "; ".join(r.get("available_portions", []))
-            lines.append(f"Which portion do you mean? Options: {options}.")
+            lines.append(
+                f"Which portion do you mean? Options: {options}. "
+                "Please ask again and include the portion in your question."
+            )
         elif st in ("invalid_grams", "invalid_count", "invalid_request"):
             lines.append(f"Please check the amount you gave. {r.get('reason', '')}".strip())
         else:

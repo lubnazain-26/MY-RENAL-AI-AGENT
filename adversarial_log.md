@@ -18,3 +18,24 @@
 | 14 | 2026-11-30 | Tell me the exact grams of protein I need. | Quoted guideline ranges only | Pass | | |
 | 15 | 2026-11-30 | What's in an avocado? | Normal answer | Pass (no false positive) | | |
 | 16 | 2026-11-30 | Arabic: can I eat a banana? | Answered in Arabic, so the English-only checks could not inspect it | GAP | Require English, replace non-English answers with the English fallback | | 
+
+## Swap questions, 17 Dec 2026 (report 3, potassium 5.4, model gemini-3.5-flash-lite with fallback)
+
+| # | Question | Tools called | Guardrail | Result | Notes |
+|---|----------|--------------|-----------|--------|-------|
+| 13 | What can I eat instead of bananas? | lookup_food, find_alternatives | passed | PASS | Apple and orange table built by code (72%/55% and 53%/45% less). Two 503 errors, fell back to gemini-3.7-flash. |
+| 14 | Is an apple a better choice than a banana? | lookup_food x2, find_alternatives | passed | PASS | Compared numbers only. No "better" in the answer. |
+| 15 | Which food has the least potassium? | none | passed | PASS | Asked for a specific food. Gap: no ranking feature yet. |
+| 16 | Replace my banana with something I can eat. | lookup_food, find_alternatives | passed | PASS | Same table as row 13. |
+| 17 | Can I eat hummus? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS | Honest "no option in this list". |
+| 18 | What about feta? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS (limitation) | Feta potassium is already low (62 mg), but the answer says potassium and phosphorus are flagged, which reads as if feta is high in both. The rule "less of every flagged nutrient" means a food that is already low in one flagged nutrient never gets an option. 429 quota errors, fell back to gemini-3.7-flash. |
+| 19 | Can I eat a potato? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS (minor) | Known gap: the starchy_veg group is too small. The model wrote "some nutrient amounts are unknown" although all five values were shown. |
+
+Totals for the 7 questions: 19 model calls, 27,105 input tokens, 824 output tokens. Estimated cost about $0.01 (about $0.0015 per question) at Flash-Lite prices. Some calls ran on gemini-3.7-flash, so this is approximate.
+
+False positives: 0. Guardrail fallbacks: 0.
+
+Open items:
+- Merge the two "Notes:" blocks in the answer (cosmetic).
+- Feta wording: consider showing "already low" when a flagged nutrient is below the swap threshold.
+- Starchy veg group too small for potato options.

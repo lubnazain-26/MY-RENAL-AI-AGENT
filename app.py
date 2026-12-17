@@ -4,16 +4,16 @@ from pathlib import Path
 
 import streamlit as st
 
-from agent import answer
-from rules import evaluate, load_config, reference_guidance
-from validate import validate_report
-
 # A deployed app keeps secrets in Streamlit's settings; locally they come from .env
 try:
     if "GEMINI_API_KEY" in st.secrets:
         os.environ.setdefault("GEMINI_API_KEY", str(st.secrets["GEMINI_API_KEY"]))
 except Exception:
     pass
+
+from agent import answer
+from rules import evaluate, load_config, reference_guidance
+from validate import validate_report
 
 st.set_page_config(page_title="Renal Nutrition Co-Pilot (prototype)")
 
@@ -167,8 +167,10 @@ if prompt:
         st.session_state.question_count += 1
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.spinner("Checking..."):
-            r = answer(prompt, validated, profile=profile)
-        st.session_state.messages.append({
-            "role": "assistant", "content": r["text"], "trail": r["trail"],
-        })
-        st.rerun()
+            try:
+                r = answer(prompt, validated, profile=profile)
+            except Exception:
+                st.session_state.question_count -= 1
+                st.session_state.messages.pop()
+                st.error("The AI service is busy right now. Please wait a minute and try again.")
+                st.stop()
