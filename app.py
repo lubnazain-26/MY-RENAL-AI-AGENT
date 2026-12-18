@@ -70,7 +70,7 @@ with st.sidebar:
         st.caption("Debug: secret names = " + ", ".join(st.secrets.keys()))
     except Exception as e:
         st.caption("Debug: secrets unreadable: " + type(e).__name__)
-        
+
     st.caption("Debug: key in environment = " + str(bool(os.environ.get("GEMINI_API_KEY"))))
     st.header("2. Your situation")
     profile_label = st.selectbox("Which describes you?", list(PROFILES))
@@ -175,7 +175,10 @@ if prompt:
         with st.spinner("Checking..."):
             try:
                 r = answer(prompt, validated, profile=profile)
+            
             except Exception as e:
+                import traceback
+                traceback.print_exc()
                 st.session_state.question_count -= 1
                 st.session_state.messages.pop()
                 st.error("The AI service is busy right now. Please wait a minute and try again.")
