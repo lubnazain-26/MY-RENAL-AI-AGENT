@@ -177,10 +177,8 @@ if prompt:
                 r = answer(prompt, validated, profile=profile)
             
             except Exception as e:
-                import traceback
-                traceback.print_exc()
                 st.session_state.question_count -= 1
                 st.session_state.messages.pop()
                 st.error("The AI service is busy right now. Please wait a minute and try again.")
-                st.caption("Debug: " + type(e).__name__ + ": " + str(e)[:300])
+                st.exception(e)
                 st.stop()
