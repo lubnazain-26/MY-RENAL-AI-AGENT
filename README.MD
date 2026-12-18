@@ -8,7 +8,7 @@ A prototype that reads a kidney lab report, checks the values with fixed rules, 
 ## What it does
 1. Reads a lab report image into structured values (potassium, phosphorus, sodium, eGFR).
 2. Validates them: unit conversion, plausible ranges, unknown values kept as unknown (never treated as zero or safe).
-3. Applies guideline-based rules to put each value in a tier (normal, caution, critical, and so on).
+3. Applies guideline-based rules to put each value in a tier (normal, caution, critical, and so on).GIT
 4. Answers food questions using USDA FoodData Central values for 50 foods, with portion handling.
 5. When a food is high in a nutrient the report flags, shows other foods from the same list that have at least 20% less of every flagged nutrient, at the same weight. The options table is built by code. The dietitian decides.
 6. Shows a trend page over time for repeated results.
