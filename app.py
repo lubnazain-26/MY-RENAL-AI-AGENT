@@ -66,6 +66,12 @@ with st.sidebar:
         options=sorted(cache),
         format_func=lambda n: f"{n}: {SAMPLE_NOTES.get(n, '')}",
     )
+    try:
+        st.caption("Debug: secret names = " + ", ".join(st.secrets.keys()))
+    except Exception as e:
+        st.caption("Debug: secrets unreadable: " + type(e).__name__)
+        
+    st.caption("Debug: key in environment = " + str(bool(os.environ.get("GEMINI_API_KEY"))))
     st.header("2. Your situation")
     profile_label = st.selectbox("Which describes you?", list(PROFILES))
     profile = PROFILES[profile_label]
