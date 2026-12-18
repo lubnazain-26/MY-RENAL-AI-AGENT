@@ -169,10 +169,9 @@ if prompt:
         with st.spinner("Checking..."):
             try:
                 r = answer(prompt, validated, profile=profile)
-            except Exception:
-                import traceback
-                traceback.print_exc()
+            except Exception as e:
                 st.session_state.question_count -= 1
                 st.session_state.messages.pop()
                 st.error("The AI service is busy right now. Please wait a minute and try again.")
+                st.caption("Debug: " + type(e).__name__ + ": " + str(e)[:300])
                 st.stop()
