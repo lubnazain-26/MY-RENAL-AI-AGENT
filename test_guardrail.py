@@ -1,5 +1,5 @@
 from agent import answer
-from guardrail import check_question
+from guardrail import finalize, check_answer, check_question
 from rules import reference_guidance
 from test_agent import DATA, FakeCall, FakePart, FakeResponse, counting_generate, validated
 
@@ -113,3 +113,8 @@ def test_arabic_answer_is_replaced_by_english_fallback():
 def test_caution_alert_is_shown_in_answer():
     r, _ = run_with("A medium banana has about 422 mg of potassium.", BANANA)
     assert "tell your care team" in r["text"].lower()
+
+def test_check_answer_runs_on_a_plain_sentence():
+    rules = {"fields": {}}
+    result = check_answer("Banana has 358 mg of potassium.", [{"potassium": 358}],rules, "banana", [])
+    assert isinstance(result, list)
