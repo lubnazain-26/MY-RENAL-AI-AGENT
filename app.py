@@ -72,6 +72,7 @@ with st.sidebar:
         st.caption("Debug: secrets unreadable: " + type(e).__name__)
 
     st.caption("Debug: key in environment = " + str(bool(os.environ.get("GEMINI_API_KEY"))))
+    st.caption("Debug step: " + str(st.session_state.get("dbg", "none yet")))
     st.header("2. Your situation")
     profile_label = st.selectbox("Which describes you?", list(PROFILES))
     profile = PROFILES[profile_label]
@@ -164,7 +165,6 @@ for m in st.session_state.messages:
                 st.json(m["trail"])
 
 st.caption(f"Questions used in this session: {st.session_state.question_count} of {MAX_QUESTIONS}")
-
 prompt = st.chat_input("For example: What is in a medium banana?")
 if prompt:
     if st.session_state.question_count >= MAX_QUESTIONS:
@@ -172,13 +172,19 @@ if prompt:
     else:
         st.session_state.question_count += 1
         st.session_state.messages.append({"role": "user", "content": prompt})
+        st.session_state.dbg = "1 before answer"
         with st.spinner("Checking..."):
             try:
                 r = answer(prompt, validated, profile=profile)
-            
             except Exception as e:
+                st.session_state.dbg = "2 error: " + type(e).__name__ + ": " + str(e)[:200]
                 st.session_state.question_count -= 1
                 st.session_state.messages.pop()
                 st.error("The AI service is busy right now. Please wait a minute and try again.")
-                st.exception(e)
                 st.stop()
+        st.session_state.dbg = "3 answer received"
+        st.session_state.messages.append({
+            "role": "assistant", "content": r["text"], "trail": r["trail"],
+        })
+        st.session_state.dbg = "4 about to rerun"
+        st.rerun()
