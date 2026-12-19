@@ -159,7 +159,6 @@ for m in st.session_state.messages:
 
 st.caption(f"Questions used in this session: {st.session_state.question_count} of {MAX_QUESTIONS}")
 prompt = st.chat_input("For example: What is in a medium banana?")
-prompt = st.chat_input("For example: What is in a medium banana?")
 if prompt:
     if st.session_state.question_count >= MAX_QUESTIONS:
         st.warning("This demo is limited to 15 questions per session. Please refresh the page to start again.")
