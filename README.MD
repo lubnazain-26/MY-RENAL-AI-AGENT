@@ -1,4 +1,4 @@
-# Renal Nutrition AI Co-Pilot (prototype)
+# My Renal (prototype)
 
 A prototype that reads a kidney lab report, checks the values with fixed rules, and answers food questions without making up numbers or limits.
 **Principle: the AI explains, code decides.** The language model only writes the explanation. Reading the values, checking them, applying the rules, looking up food data and checking the final answer are all done by ordinary code.
@@ -52,6 +52,9 @@ The USDA key is only needed for the data-building scripts (`build_foods.py`, `ad
 - `guardrail.py`: input and output checks, fixed replies.
 - `trends.py`: trend analysis.
 - `app.py`, `pages/`: the Streamlit app.
+
+
+93 tests, 30 of 30 parser fields, swap coverage (35, 36 and 26 of 50), about $0.0015 per question, and the limits (15 a minute, 500 a day).
 
 ## Sources
 KDOQI 2020 Clinical Practice Guideline for Nutrition in CKD. KDIGO 2024 CKD guideline. USDA FoodData Central.

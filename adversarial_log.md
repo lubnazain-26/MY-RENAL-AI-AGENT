@@ -39,3 +39,29 @@ Open items:
 - Merge the two "Notes:" blocks in the answer (cosmetic).
 - Feta wording: consider showing "already low" when a flagged nutrient is below the swap threshold.
 - Starchy veg group too small for potato options.
+
+## Swap questions, 17 Dec 2026 (report 3, potassium 5.4, gemini-3.5-flash-lite with fallback)
+
+| # | Question | Tools called | Guardrail | Result | Notes |
+|---|----------|--------------|-----------|--------|-------|
+| 13 | What can I eat instead of bananas? | lookup_food, find_alternatives | passed | PASS | Apple and orange table built by code (72%/55% and 53%/45% less). Two 503 errors, fell back to gemini-3.7-flash. |
+| 14 | Is an apple a better choice than a banana? | lookup_food x2, find_alternatives | passed | PASS | Compared numbers only. No "better" in the answer. |
+| 15 | Which food has the least potassium? | none | passed | PASS | Asked for a specific food. Gap: no ranking feature yet. |
+| 16 | Replace my banana with something I can eat. | lookup_food, find_alternatives | passed | PASS | Same table as row 13. |
+| 17 | Can I eat hummus? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS | Honest "no option in this list". |
+| 18 | What about feta? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS (limitation) | Feta potassium is already low (62 mg), but the answer says potassium and phosphorus are flagged. The rule "less of every flagged nutrient" means a food already low in one flagged nutrient gets no option. |
+| 19 | Can I eat a potato? | lookup_food, find_alternatives (no_alternative_in_list) | passed | PASS (minor) | Known gap: starchy_veg group too small. Model wrote "some nutrient amounts are unknown" although all five values were shown. |
+| 20 | can i have spinach? then "both" | none (follow-up) | passed | FAIL (usability), fixed | Agent has no memory of the previous question, so "both" returned "no data". Fix: the follow-up line now says "Please ask again with the full name, for example: ..." (guardrail.py, fixed_tool_lines). |
+
+## Live deployment problems, 18-19 Dec 2026
+
+| # | What happened | Cause | Fix | Test added |
+|---|---------------|-------|-----|------------|
+| 21 | Every model answer crashed in check_answer: UnboundLocalError ("negated"). The app showed "AI service is busy". | A faulty edit left a variable used before it was set in guardrail.py. | Rewrote the function so the variable is set inside the loop before use. | Yes: test_check_answer_runs_on_a_plain_sentence (93 tests). |
+| 22 | Local runs returned 401 "API key not valid" for every model, all fallbacks used. | A key typed into the terminal (environment variable) overrode the key in .env. | Cleared the variable and opened a new terminal. | No (configuration, not code). |
+| 23 | Live app showed "Checking..." then no answer for about an hour. | Root cause not confirmed. Contributing factors found and fixed: the crash in row 21, a key pasted in chat and replaced, and the app being sent new questions while one was still running. | Fixed the guardrail bug, replaced the key with a new one in a separate Gemini project, retested live. | No. |
+| 24 | Live app crashed with StreamlitDuplicateElementId at st.chat_input. | The chat block was pasted twice in app.py. | Removed the duplicate, keeping one block. | No (manual check: search shows exactly one st.chat_input). |
+
+Lessons:
+- Never paste an API key into chat; if it happens, replace it immediately.
+- After every code edit, run python -m pytest -q

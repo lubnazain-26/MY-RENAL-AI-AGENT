@@ -15,7 +15,7 @@ from agent import answer
 from rules import evaluate, load_config, reference_guidance
 from validate import validate_report
 
-st.set_page_config(page_title="Renal Nutrition Co-Pilot (prototype)")
+st.set_page_config(page_title="My Renal (prototype)")
 
 MAX_QUESTIONS = 15
 
@@ -53,7 +53,7 @@ BASE = Path(__file__).parent
 cache = json.loads((BASE / "samples" / "sample_results.json").read_text(encoding="utf-8"))
 cfg = load_config()
 
-st.title("Renal Nutrition Co-Pilot")
+st.title("My Renal")
 st.caption(
     "Prototype for a personal project. Synthetic data only. "
     "It supports, and never replaces, your care team."
